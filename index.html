@@ -37,7 +37,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,"He
 .top{background:radial-gradient(120% 140% at 85% 30%,#123266 0%,var(--navy) 55%);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 28px) 16px 34px;overflow:hidden}
 .top-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
 @media (min-width:880px){.top-in{grid-template-columns:1fr 1.05fr}.top{padding-bottom:46px}}
-.kicker{font:600 .85rem "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#D9AE57;margin:0 0 8px}
+/* EdgeLab lockup: the official logo (honorsedgelab.fiu.edu, EdgeLabLogo_2020_White.png) split into two
+   masks, so the icon and wordmark take any color. Embedded as data URIs so the page is one file. */
+:root{--logo-icon:url("data:image/png;base64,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");--logo-word:url("data:image/png;base64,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")}
+.brand{position:relative;display:block;width:clamp(180px,34vw,240px);aspect-ratio:2.7427;margin:0 0 22px}
+.brand span{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.brand-icon{left:0;top:0;width:26.71%;height:100%;background:#D9AE57;-webkit-mask-image:var(--logo-icon);mask-image:var(--logo-icon)}
+.brand-word{left:28.97%;top:10.27%;width:71.03%;height:52.22%;background:#FFFFFF;-webkit-mask-image:var(--logo-word);mask-image:var(--logo-word)}
+.brand:hover .brand-icon{background:#E6BF6C}
+.foot-icon{display:inline-block;width:14px;height:19px;vertical-align:-4px;margin-right:6px;background:var(--accent);-webkit-mask:var(--logo-icon) center/contain no-repeat;mask:var(--logo-icon) center/contain no-repeat}
 .top h1{font:700 clamp(2rem,6vw,3.1rem)/1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 12px;letter-spacing:-.015em;max-width:15ch}
 .top .lede{margin:0;color:#C9D1E1;max-width:46ch;font-size:1.06rem}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
@@ -101,6 +109,7 @@ legend{font:700 1.15rem/1.2 "Barlow Semi Condensed",Barlow,sans-serif;padding:0;
 legend .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.8rem;flex:none}
 legend+*{clear:both}
 .hint{color:var(--muted);font-size:.88rem;margin:-2px 0 10px}
+.hint a,.faq a{color:var(--accent);font-weight:600}
 .f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;min-width:0}
 .f>span{font-size:.85rem;color:var(--muted);font-weight:500}
 .f>span em{font-style:normal;color:var(--err)}
@@ -136,7 +145,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .sw b{font-size:.88rem;font-weight:600;line-height:1.15}
 .sw small{color:var(--muted);font-size:.78rem;line-height:1.2}
 
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:8px}
+@media (max-width:480px){.tiers{grid-template-columns:repeat(2,1fr);row-gap:16px}}
+.tier .tg{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 .62rem/1 Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--navy);color:#fff;padding:3px 7px;border-radius:999px}
+.off{opacity:.45;cursor:not-allowed}
+.off *{cursor:not-allowed}
 .tier{position:relative;border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px;background:var(--field);cursor:pointer;text-align:center}
 .tier input{position:absolute;opacity:0;pointer-events:none}
 .tier:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
@@ -169,7 +182,8 @@ button.primary[disabled]{opacity:.6;cursor:progress}
 .bar .s{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
 .bar a{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;white-space:nowrap}
 @media (min-width:880px){.bar{display:none}}
-footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 110px}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 110px;line-height:1.7}
+footer .credit{font-size:.78rem;opacity:.85}
 @media (min-width:880px){footer{padding-bottom:36px}}
 </style>
 </head>
@@ -178,7 +192,7 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 1
 <header class="top">
   <div class="top-in">
     <div>
-      <p class="kicker" id="kicker"></p>
+      <a class="brand" href="https://honorsedgelab.fiu.edu/" aria-label="FIU Honors College EdgeLab"><span class="brand-icon"></span><span class="brand-word"></span></a>
       <h1>Business cards people actually keep.</h1>
       <p class="lede" id="tagline"></p>
       <div class="cta"><a href="#design">Design your card</a><span id="fromPrice"></span></div>
@@ -305,8 +319,9 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 1
 
       <fieldset>
         <legend><span class="n">4</span>Color</legend>
-        <p class="hint">Every card is cut from two-layer acrylic: the first color is the surface, and the laser cuts through it to show the second. Both colors are the plastic itself, never paint. Screens vary a little, but the preview is close to the real sheet.</p>
+        <p class="hint">Every card is cut from two-layer acrylic: the first color is the surface, and the laser cuts through it to show the second. Both colors are the plastic itself, never paint. Navy / Gold is always in stock; other colors can add a few days. Screens vary a little, but the preview is close to the real sheet.</p>
         <div class="swatches" id="swatches" role="radiogroup" aria-label="Card color"></div>
+        <p class="hint" id="colorRule" hidden style="margin:10px 0 0" aria-live="polite"></p>
         <label class="check" style="margin-top:12px"><input type="checkbox" id="round" name="Rounded corners" value="Yes" checked><span>Rounded corners</span></label>
       </fieldset>
 
@@ -314,6 +329,7 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 1
         <legend><span class="n">5</span>How many</legend>
         <p class="hint" id="minNote"></p>
         <div class="tiers" id="tiers" role="radiogroup" aria-label="Quantity"></div>
+        <p class="hint" id="tierNote" hidden style="margin:10px 0 0" aria-live="polite"></p>
         <label class="check" style="margin-top:12px" id="helpWrap"><input type="checkbox" id="help"><span>Add design help and logo cleanup (<b id="helpPrice"></b>). We'll redraw a blurry logo or tweak the layout and email you an updated preview before cutting.</span></label>
       </fieldset>
 
@@ -367,7 +383,9 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 1
   <details><summary>How long does it take?</summary><p id="faqLead"></p></details>
   <details><summary>How do I pay?</summary><p id="faqPay"></p></details>
   <details><summary>What if I spot a mistake after ordering?</summary><p>Reply to your order email right away. Changes are easy before we cut. Once your cards are cut, a fix means a new order, so check the preview carefully.</p></details>
-  <details><summary>Why is the minimum 50 cards?</summary><p>Each order is set up and cut on its own sheets of acrylic, so very small runs aren't worth the setup. Bigger orders get a lower price per card.</p></details>
+  <details><summary>Why is the 10-card pack only in Navy / Gold?</summary><p>We keep FIU Navy / Gold sheets on the shelf all the time, so the Career Fair Pack can be cut right away and priced for students. Every other color is bought by the sheet pack when an order comes in, so it starts at 30 cards.</p></details>
+  <details><summary>Can I order more than 100?</summary><p id="faqBig"></p></details>
+  <details><summary>What if I don't pay?</summary><p id="faqUnpaid"></p></details>
   <details><summary>Where do I pick up my cards?</summary><p id="faqPickup"></p></details>
   <details><summary>Is anything painted or printed?</summary><p>No. Each color pair is a sheet of two-layer acrylic. The laser removes the top layer wherever there's text, a logo or a QR code, and the second color shows through. Since the color goes all the way through that layer, it won't chip, rub off or fade. It also means each card has exactly two colors, the pair you pick.</p></details>
   <details><summary>Will my logo look right?</summary><p>Logos are engraved in one color, so simple, high-contrast logos work best. Use the detail slider until the preview looks right. If your logo is blurry or complicated, add design help and we'll clean it up and send you a new preview before cutting.</p></details>
@@ -386,19 +404,25 @@ const CONFIG = {
   // activation email to this inbox; click "Activate" once and later orders flow through.
   orderEmail: "lasercutbusinesscards@gmail.com",
   shopName: "Honors College EdgeLab",
+  credit: "Card system designed and built by Samuel Conde, EdgeLab Lab Manager",
   tagline: "Laser-engraved two-layer acrylic, about four times thicker than paper. No paint, no ink. You design it here, and we cut it on campus at the EdgeLab.",
   pickupWhere: "the EdgeLab (OE 165, MMC)",
   labHours: "[LAB HOURS, e.g. Mon–Fri 10am–5pm]",
   zelle: { to: "[ZELLE EMAIL OR PHONE]", name: "[NAME ZELLE SHOWS]" },
   leadTime: "Ready 5–7 business days after payment is received.",
-  // Quantity tiers: total price for the cards (shipping extra)
+  unpaidDays: 7,                          // unpaid orders are cancelled after this many days
+  // Quantity tiers: total price for the cards (shipping extra). EdgeLab-approved lineup, Dec 2026.
+  // The first tier is the Career Fair Pack: FIU Navy / Gold only (always on the shelf), pickup
+  // only, no design help. Every other tier comes in any color at the same price.
   tiers: [
-    {qty: 50,  price: 169},
-    {qty: 100, price: 299},
-    {qty: 250, price: 649}
+    {qty: 10,  price: 25,  tag: "Career Fair Pack", onlyColor: "navy-gold", pickupOnly: true, noHelp: true},
+    {qty: 30,  price: 55},
+    {qty: 50,  price: 85},
+    {qty: 100, price: 150}
   ],
+  bigOrder: {qty: 250, perCard: 1.40},    // "Need 250 or more? Email us for a quote"
   shippingEnabled: true,
-  shipping: {50: 14, 100: 18, 250: 28},   // flat USPS Ground Advantage by quantity
+  shipping: {30: 14, 50: 14, 100: 18},    // flat USPS Ground Advantage by quantity
   designHelp: 20,                         // set to 0 to hide the option
   maxUploadMB: 5,
   // Laser: EdgeLab Thunder Bolt, working area 508 × 305 mm (20.00 × 12.01 in)
@@ -408,33 +432,43 @@ const CONFIG = {
   // Stock: Trotec TroLase 1/16" 2-ply, 12 × 20 in. A whole sheet fits the Bolt, so nothing gets cut
   // down first. 25 cards a sheet (5 × 5, centered: 1 in side margins, 3/4 in top and bottom).
   // Bought on Amazon in 4-packs (8- and 10-packs also exist). Price Dec 2026: $58.07 a 4-pack
-  // ($14.52 a sheet); Gloss Black/White is $68.52.
+  // ($14.52 a sheet); the two gloss colors are $68.52. Two-layer (2-ply) sheets only: never the 3-layer ones.
   // Backup supplier: Rowmark LaserMax 12 × 24 from jpplus.com. Score and snap 4 in off one end to make 12 × 20.
   material: {brand: "TroLase 1/16\" 2-ply (Trotec)", pack: 4,
-             // Until a color's `buy` link is filled in, the READ-ME links an Amazon search for that sheet.
-             search: m => "https://www.amazon.com/s?k=" + encodeURIComponent(`TroLase 2-ply 1/16 12 x 20 ${m}`),
+             // The Amazon listing every color is bought from (one page, color picked on the page).
+             // A color's own `buy` link, if filled in, is used instead.
+             listing: "https://www.amazon.com/dp/B0B7NW5FH9",
              backup: sku => "https://www.jpplus.com/rowmark-lasermax-engraving-plastic?sku=" + sku},
   stock: {name: "12 × 20 in", w: 508, h: 304.8, grid: {cols: 5, rows: 5}},
   extraCards: 0,                          // spare cards added to every run
-  // name: what customers see. material: the exact TroLase color to buy. buy: paste that color's
-  // Amazon product link here (the amazon.com/dp/... address). backup: the Rowmark sheet that matches.
-  // cap / core: preview colors for the surface and the engraved layer. Every color here must be kept in stock.
+  // Every TroLase 1/16" 2-ply 12 × 20 color on Amazon (Dec 2026). name: what customers see, "Surface / Engraved".
+  // material: the exact TroLase color to buy.
+  // buy: optional, a link straight to that color on Amazon. Empty = the shared listing above.
+  // backup: the closest Rowmark LaserMax sheet at jpplus.com, or null if there isn't a close one.
+  // cap / core: preview colors for the surface and the engraved layer, matched by eye to the listing photos.
+  // Only Navy / Gold is kept on the shelf; buy a 4-pack of any other color when an order comes in.
   colors: [
-    {id:"navy-gold",    name:"Navy / Gold",   material:"Navy Blue/Gold",    buy:"", backup:{name:"Celestial Blue/Gold",  sku:"LM922577-QTR"}, cap:"#263149", core:"#D8B46C"},
-    {id:"black-white",  name:"Black / White", material:"Gloss Black/White", buy:"", backup:{name:"Matte Black/White",    sku:"LM922402-QTR"}, cap:"#181818", core:"#FAFAF8"},
-    {id:"black-gold",   name:"Black / Gold",  material:"Black/Gold",        buy:"", backup:{name:"Matte Black/Gold",     sku:"LM922417-QTR"}, cap:"#181818", core:"#D8B46C"},
-    {id:"orange-black", name:"Orange / Black",material:"Orange/Black",      buy:"", backup:{name:"Vibrant Orange/Black", sku:"LM922624-QTR"}, cap:"#E45418", core:"#241818"},
-    {id:"blue-white",   name:"Blue / White",  material:"Blue/White",        buy:"", backup:{name:"Sapphire Blue/White",  sku:"LM922502-QTR"}, cap:"#00549C", core:"#FAFAF8"},
-    {id:"white-black",  name:"White / Black", material:"White/Black",       buy:"", backup:{name:"White/Black",          sku:"LM922204-QTR"}, cap:"#FAFAF8", core:"#241818"}
+    {id:"navy-gold",        name:"Navy / Gold",           material:"Navy Blue/Gold",            buy:"", backup:{name:"Celestial Blue/Gold",  sku:"LM922577-QTR"}, cap:"#1E2D52", core:"#D8B46C"},
+    {id:"navy-white",       name:"Navy / White",          material:"Navy Blue/White",           buy:"", backup:{name:"Patriot Blue/White",   sku:"LM922552-QTR"}, cap:"#1E2D52", core:"#FAFAF8"},
+    {id:"black-gold",       name:"Black / Gold",          material:"Black/Gold",                buy:"", backup:{name:"Matte Black/Gold",     sku:"LM922417-QTR"}, cap:"#181818", core:"#D8B46C"},
+    {id:"black-silver",     name:"Black / Silver",        material:"Black/Silver",              buy:"", backup:{name:"Matte Black/Silver",   sku:"LM922413-QTR"}, cap:"#1E1B19", core:"#A9ABAA"},
+    {id:"black-red",        name:"Black / Red",           material:"Black/Red",                 buy:"", backup:null, cap:"#181818", core:"#C62828"},
+    {id:"black-white",      name:"Gloss Black / White",   material:"Gloss Black/White",         buy:"", backup:{name:"Matte Black/White",    sku:"LM922402-QTR"}, cap:"#121212", core:"#FAFAF8"},
+    {id:"white-black",      name:"White / Black",         material:"White/Black",               buy:"", backup:{name:"White/Black",          sku:"LM922204-QTR"}, cap:"#FAFAF8", core:"#241818"},
+    {id:"white-black-gloss",name:"Gloss White / Black",   material:"Gloss White/Black",         buy:"", backup:{name:"White/Black",          sku:"LM922204-QTR"}, cap:"#FFFFFF", core:"#1A1A1A"},
+    {id:"white-blue",       name:"White / Blue",          material:"White/Blue",                buy:"", backup:null, cap:"#FAFAF8", core:"#23409A"},
+    {id:"blue-white",       name:"Blue / White",          material:"Blue/White",                buy:"", backup:{name:"Sapphire Blue/White",  sku:"LM922502-QTR"}, cap:"#1D4E79", core:"#FAFAF8"},
+    {id:"red-white",        name:"Red / White",           material:"Red/White",                 buy:"", backup:{name:"Crimson/White",        sku:"LM922602-QTR"}, cap:"#C8102E", core:"#FAFAF8"},
+    {id:"orange-black",     name:"Orange / Black",        material:"Orange/Black",              buy:"", backup:{name:"Vibrant Orange/Black", sku:"LM922624-QTR"}, cap:"#DD5A1E", core:"#241818"},
+    {id:"yellow-black",     name:"Yellow / Black",        material:"Yellow/Black",              buy:"", backup:null, cap:"#F1D22A", core:"#241818"},
+    {id:"green-white",      name:"Green / White",         material:"Bright Green/White",        buy:"", backup:{name:"Kelley Green/White",   sku:"LM922932-QTR"}, cap:"#13894B", core:"#FAFAF8"},
+    {id:"purple-white",     name:"Purple / White",        material:"Purple/White",              buy:"", backup:null, cap:"#5E3F96", core:"#FAFAF8"},
+    {id:"almond-black",     name:"Almond / Black",        material:"Almond/Black",              buy:"", backup:null, cap:"#EAE1CC", core:"#241818"}
   ]
-  /* More TroLase 1/16" 2-ply 12 × 20 colors on Amazon: Almond/Black · Black/Red · Black/Silver ·
-    Bright Green/White · Navy Blue/White · Purple/White · Red/White · White/Blue · Yellow/Black ·
-    Gloss White/Black. Check the real sheet's colors for cap/core before adding one.
-  */
 };
 CONFIG.colors.forEach(c => {
-  c.reorder = /^https:\/\/(www\.)?amazon\.com\//.test(c.buy) ? c.buy : CONFIG.material.search(c.material);
-  c.backupLink = CONFIG.material.backup(c.backup.sku);
+  c.reorder = /^https:\/\/(www\.)?amazon\.com\//.test(c.buy) ? c.buy : CONFIG.material.listing;
+  c.backupLink = c.backup ? CONFIG.material.backup(c.backup.sku) : null;
 });
 /* ===================================================================== */
 
@@ -454,14 +488,14 @@ const ZELLE_TO = isSet(CONFIG.zelle.to)
   ? CONFIG.zelle.to + (isSet(CONFIG.zelle.name) ? ` (${CONFIG.zelle.name})` : "")
   : "the EdgeLab's Zelle (we'll email you the details)";
 const HOURS = isSet(CONFIG.labHours) ? CONFIG.labHours : "during open lab hours";
-$("kicker").textContent = CONFIG.shopName;
 $("tagline").textContent = CONFIG.tagline;
-$("minNote").textContent = `Minimum order is ${CONFIG.tiers[0].qty} cards.`;
 $("pickupLabel").textContent = `Pick up at ${CONFIG.pickupWhere}, free`;
 $("zelleNote").textContent = `Send the total to ${ZELLE_TO} with your order number in the memo.`;
 $("cashNote").textContent = `Bring the total to ${CONFIG.pickupWhere}, ${HOURS}.`;
 $("leadNote").textContent = CONFIG.leadTime + " Nothing is charged on this site.";
-$("foot").textContent = `Made at the ${CONFIG.shopName}. Every order helps fund the lab.`;
+$("foot").innerHTML = `<span class="foot-icon" aria-hidden="true"></span>Made at the ${esc(CONFIG.shopName)}. Every order helps fund the lab.` +
+  (CONFIG.credit ? `<br><span class="credit">${esc(CONFIG.credit)}.</span>` : "");
+$("faqUnpaid").textContent = `Nothing is cut until payment arrives. Orders that aren't paid within ${CONFIG.unpaidDays} days are cancelled, and you can always place a new one.`;
 $("form").action = "https://formsubmit.co/" + CONFIG.orderEmail;
 const t0 = CONFIG.tiers[0], best = CONFIG.tiers.reduce((a,b) => b.price/b.qty < a.price/a.qty ? b : a);
 $("fromPrice").textContent = `${t0.qty} cards for ${money(t0.price)} · as low as ${money(best.price/best.qty)} a card`;
@@ -484,8 +518,50 @@ $("swatches").innerHTML = CONFIG.colors.map((c,i) => {
     <b>${esc(a)}</b><small>engraves ${esc(b.toLowerCase())}</small></label>`; }).join("");
 $("tiers").innerHTML = CONFIG.tiers.map((t,i) =>
   `<label class="tier"><input type="radio" name="tierChoice" value="${t.qty}"${i===0?" checked":""}>
-    <span class="q">${t.qty}</span><span class="ql">cards</span>
+    ${t.tag ? `<span class="tg">${esc(t.tag)}</span>` : ""}<span class="q">${t.qty}</span><span class="ql">cards</span>
     <span class="p">${money(t.price)}</span><span class="pc">${money(t.price/t.qty)} each</span></label>`).join("");
+const quoteLink = text => `<a href="mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent("Business card quote")}">${text}</a>`;
+$("minNote").innerHTML = `Need ${CONFIG.bigOrder.qty} or more? ${quoteLink("Email us for a quote")}, about ${money(CONFIG.bigOrder.perCard)} a card.`;
+$("faqBig").innerHTML = `Yes. For ${CONFIG.bigOrder.qty} or more cards, ${quoteLink("email us")} for a quote (about ${money(CONFIG.bigOrder.perCard)} a card). Large runs are scheduled around open-lab time.`;
+
+// Tier rules. A restricted tier (the Career Fair Pack) comes in one color, pickup only, no design
+// help. Nothing is greyed out: the latest choice wins, and a note says what moved.
+//   - picking another color on the pack moves the order up to the first open tier
+//   - picking the pack switches the color to the pack's color
+const openTier = () => CONFIG.tiers.find(x => !x.onlyColor && !x.pickupOnly) || CONFIG.tiers[0];
+let colorMsg = "", tierMsg = "";
+$("swatches").addEventListener("change", e => {
+  colorMsg = ""; tierMsg = "";
+  const t = tier(), up = openTier();
+  if (t.onlyColor && e.target.value !== t.onlyColor) {
+    document.querySelector(`input[name=tierChoice][value="${up.qty}"]`).checked = true;
+    const picked = CONFIG.colors.find(c => c.id === e.target.value), only = CONFIG.colors.find(c => c.id === t.onlyColor);
+    colorMsg = `${picked.name} starts at ${up.qty} cards, so your order is now ${up.qty} cards for ${money(up.price)}. ` +
+      `The ${money(t.price)} ${t.tag || "pack"} comes in ${only.name}.`;
+  }
+});
+$("tiers").addEventListener("change", () => {
+  colorMsg = ""; tierMsg = "";
+  const t = tier(), prev = color();
+  if (t.onlyColor && prev.id !== t.onlyColor) {
+    document.querySelector(`input[name=colorChoice][value="${t.onlyColor}"]`).checked = true;
+    tierMsg = ` Your color changed from ${prev.name}.`;
+  }
+});
+function applyTierRules(){
+  const t = tier(), up = openTier();
+  const shipIn = document.querySelector("input[name=deliveryMode][value=ship]");
+  shipIn.disabled = !!t.pickupOnly; $("shipOpt").classList.toggle("off", !!t.pickupOnly);
+  if (t.pickupOnly) document.querySelector("input[name=deliveryMode][value=pickup]").checked = true;
+  $("help").disabled = !!t.noHelp; $("helpWrap").classList.toggle("off", !!t.noHelp);
+  if (t.noHelp) $("help").checked = false;
+  const only = t.onlyColor && CONFIG.colors.find(c => c.id === t.onlyColor);
+  $("tierNote").hidden = !only;
+  if (only) $("tierNote").textContent = `${t.tag || t.qty + "-card pack"}: ${only.name}${t.pickupOnly ? ", pickup at the lab" : ""}. ` +
+    `Other colors${t.pickupOnly ? ", shipping" : ""}${t.noHelp ? " and design help" : ""} start at ${up.qty} cards.` + tierMsg;
+  const colorText = colorMsg || (only ? `The ${t.qty}-card ${t.tag || "pack"} comes in ${only.name}. Any other color starts at ${up.qty} cards (${money(up.price)}).` : "");
+  $("colorRule").hidden = !colorText; $("colorRule").textContent = colorText;
+}
 
 const color = () => CONFIG.colors.find(c => c.id === document.querySelector("input[name=colorChoice]:checked").value);
 const tier = () => CONFIG.tiers.find(t => t.qty === +document.querySelector("input[name=tierChoice]:checked").value);
@@ -493,7 +569,7 @@ const qrMode = () => document.querySelector("input[name='QR code']:checked").val
 const shipping = () => CONFIG.shippingEnabled && document.querySelector("input[name=deliveryMode]:checked").value === "ship";
 const payMethod = () => document.querySelector("input[name=payMethod]:checked").value;
 function totals(){
-  const t = tier(), help = $("help").checked ? CONFIG.designHelp : 0, ship = shipping() ? CONFIG.shipping[t.qty] : 0;
+  const t = tier(), help = $("help").checked ? CONFIG.designHelp : 0, ship = shipping() ? (CONFIG.shipping[t.qty] || 0) : 0;
   return {t, help, ship, total: t.price + help + ship};
 }
 
@@ -513,6 +589,7 @@ function spec(placeholders){
 }
 
 function render(){
+  applyTierRules();
   const col = color();
   if (ready) {
     const preview = P.buildCard(spec(true));
@@ -532,7 +609,7 @@ function render(){
   $("sShip").textContent = shipping() ? "USPS Ground Advantage" : "Pickup at the lab";
   $("sShipP").textContent = ship ? money(ship) : "Free";
   $("sTotal").textContent = money(total);
-  if (CONFIG.shippingEnabled) $("shipLabel").textContent = money(CONFIG.shipping[t.qty]);
+  if (CONFIG.shippingEnabled) $("shipLabel").textContent = CONFIG.shipping[t.qty] ? money(CONFIG.shipping[t.qty]) : `${openTier().qty}+ cards`;
   $("barTotal").textContent = money(total);
   $("barSub").textContent = `${t.qty} cards · ${col.name}`;
 }
@@ -588,14 +665,24 @@ function payInstructions(id, total, method){
 
 // Staff-only cutting sheet. Lives inside the zip, so customers never see it.
 function readme(id, col, plan, files, total, method, help){
-  const searchOnly = !/^https:\/\/(www\.)?amazon\.com\//.test(col.buy);
+  const sharedListing = !/^https:\/\/(www\.)?amazon\.com\//.test(col.buy);
   const partial = files.find(f => f.rows);
+  const cancelBy = new Date(Date.now() + CONFIG.unpaidDays * 864e5).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"});
   return [
     `EDGELAB CARD ORDER ${id}  (staff only)`,
     `============================================================`,
     `PAYMENT: UNPAID. Do not cut until ${money(total)} is received by ${method}.`,
     method === "Zelle" ? `         Match the Zelle memo to ${id}.` : `         Collect cash at the lab and note it on the order.`,
     help ? `DESIGN HELP ORDERED: clean up the logo/layout, email the customer a new preview, and wait for their OK before cutting.` : null,
+    ``,
+    `STAFF ACTIONS (on this order's email in Gmail)`,
+    `  APPROVE: when ${money(total)} arrives, add the label "Paid", then cut.`,
+    `  CANCEL:  spam, a duplicate, a fake name, or still unpaid on ${cancelBy}: add the label "Cancelled"`,
+    `           and archive it. Nothing is cut before payment, so there's nothing to undo.`,
+    `           If it's a real person, reply to the email (replies go to the customer):`,
+    `           "Order ${id} has been cancelled because ___. You're welcome to place a new order anytime."`,
+    `           Never use Gmail's "Report spam" or "Block" on order emails: every order comes from`,
+    `           FormSubmit's address, so that would hide real orders too.`,
     ``,
     `CUSTOMER: ${val("cName")} <${val("cEmail")}>${val("cPhone") ? "  " + val("cPhone") : ""}`,
     `DELIVERY: ${shipping() ? "Ship (USPS Ground Advantage)" : "Pickup at " + CONFIG.pickupWhere}`,
@@ -604,10 +691,12 @@ function readme(id, col, plan, files, total, method, help){
     `  Sheet:  ${CONFIG.material.brand}, ${col.material}, ${CONFIG.stock.name}`,
     `  Uses:   ${plan.sheets} whole sheet${plan.sheets === 1 ? "" : "s"}. Nothing to cut down: each one goes straight on the laser.`,
     `  Buy more of this exact color (${CONFIG.material.pack}-pack): ${col.reorder}`,
-    searchOnly ? `          (That's an Amazon search. Pick: TroLase 2-ply, 12" x 20", 1/16", ${col.material}.)` : null,
-    `  If Amazon is out: Rowmark LaserMax ${col.backup.name}, 12 x 24, item ${col.backup.sku}`,
-    `          ${col.backupLink}`,
-    `          Score and snap 4 in off one end to make 12 x 20.`,
+    sharedListing ? `          On that page pick: Color ${col.material}, Size 12" x 20", Thickness 1/16", 4 pieces.` : null,
+    ...(col.backup ? [
+      `  If Amazon is out: Rowmark LaserMax ${col.backup.name}, 12 x 24, item ${col.backup.sku}`,
+      `          ${col.backupLink}`,
+      `          Score and snap 4 in off one end to make 12 x 20.`] : [
+      `  If Amazon is out: there's no close Rowmark match for this color. Ask the customer to pick another color.`]),
     ``,
     `CUTTING PLAN: ${plan.summary}`,
     ...files.filter(f => f.runs).map(f => `  - ${f.filename}\r\n      run ${f.runs} time(s), ${f.cards} cards per run` +
@@ -661,7 +750,8 @@ $("form").addEventListener("submit", async e => {
   $("fReplyTo").value = val("cEmail");
   $("fNext").value = location.href.split(/[?#]/)[0] + "?ordered=" + encodeURIComponent(id) + "&total=" + total + "&pay=" + encodeURIComponent(method);
   $("fAuto").value = `Thanks for your order! Your order number is ${id}. Total: ${money(total)}.\n\n` +
-    payInstructions(id, total, method) + `\n\nYour cards are cut once payment is received. ${CONFIG.leadTime}\n` +
+    payInstructions(id, total, method) + `\n\nYour cards are cut once payment is received. ${CONFIG.leadTime} ` +
+    `Orders that aren't paid within ${CONFIG.unpaidDays} days are cancelled.\n` +
     `A copy of your order is below. - ${CONFIG.shopName}`;
 
   // Bundle the laser files, a cutting sheet, and the order data into one zip for the lab.
