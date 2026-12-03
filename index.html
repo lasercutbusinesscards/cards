@@ -383,7 +383,7 @@ footer .credit{font-size:.78rem;opacity:.85}
   <details><summary>How long does it take?</summary><p id="faqLead"></p></details>
   <details><summary>How do I pay?</summary><p id="faqPay"></p></details>
   <details><summary>What if I spot a mistake after ordering?</summary><p>Reply to your order email right away. Changes are easy before we cut. Once your cards are cut, a fix means a new order, so check the preview carefully.</p></details>
-  <details><summary>Why is the 10-card pack only in Navy / Gold?</summary><p>We keep FIU Navy / Gold sheets on the shelf all the time, so the Career Fair Pack can be cut right away and priced for students. Every other color is bought by the sheet pack when an order comes in, so it starts at 30 cards.</p></details>
+  <details><summary>Why is the 10-card pack only in Navy / Gold?</summary><p id="faqPack"></p></details>
   <details><summary>Can I order more than 100?</summary><p id="faqBig"></p></details>
   <details><summary>What if I don't pay?</summary><p id="faqUnpaid"></p></details>
   <details><summary>Where do I pick up my cards?</summary><p id="faqPickup"></p></details>
@@ -412,17 +412,19 @@ const CONFIG = {
   leadTime: "Ready 5–7 business days after payment is received.",
   unpaidDays: 7,                          // unpaid orders are cancelled after this many days
   // Quantity tiers: total price for the cards (shipping extra). EdgeLab-approved lineup, Dec 2026.
-  // The first tier is the Career Fair Pack: FIU Navy / Gold only (always on the shelf), pickup
-  // only, no design help. Every other tier comes in any color at the same price.
+  // Every tier is whole sheets: one 12 × 20 sheet = 25 cards, so 25 / 50 / 100 = 1 / 2 / 4 sheets
+  // (and 100 = exactly one Amazon 4-pack). Keep any new tier a multiple of 25.
+  // The one exception is the Career Fair Pack: 10 cards (2 rows), FIU Navy / Gold only (always on
+  // the shelf), pickup only, no design help. Two packs share a sheet; the 5th row is lab samples.
   tiers: [
     {qty: 10,  price: 25,  tag: "Career Fair Pack", onlyColor: "navy-gold", pickupOnly: true, noHelp: true},
-    {qty: 30,  price: 55},
-    {qty: 50,  price: 85},
-    {qty: 100, price: 150}
+    {qty: 25,  price: 45},                // 1 sheet
+    {qty: 50,  price: 85},                // 2 sheets
+    {qty: 100, price: 150}                // 4 sheets
   ],
-  bigOrder: {qty: 250, perCard: 1.40},    // "Need 250 or more? Email us for a quote"
+  bigOrder: {qty: 250, perCard: 1.40},    // "Need 250 or more? Email us for a quote" (250 = 10 sheets)
   shippingEnabled: true,
-  shipping: {30: 14, 50: 14, 100: 18},    // flat USPS Ground Advantage by quantity
+  shipping: {25: 14, 50: 14, 100: 18},    // flat USPS Ground Advantage by quantity
   designHelp: 20,                         // set to 0 to hide the option
   maxUploadMB: 5,
   // Laser: EdgeLab Thunder Bolt, working area 508 × 305 mm (20.00 × 12.01 in)
@@ -495,7 +497,10 @@ $("cashNote").textContent = `Bring the total to ${CONFIG.pickupWhere}, ${HOURS}.
 $("leadNote").textContent = CONFIG.leadTime + " Nothing is charged on this site.";
 $("foot").innerHTML = `<span class="foot-icon" aria-hidden="true"></span>Made at the ${esc(CONFIG.shopName)}. Every order helps fund the lab.` +
   (CONFIG.credit ? `<br><span class="credit">${esc(CONFIG.credit)}.</span>` : "");
-$("faqUnpaid").textContent = `Nothing is cut until payment arrives. Orders that aren't paid within ${CONFIG.unpaidDays} days are cancelled, and you can always place a new one.`;
+{ const pack = CONFIG.tiers.find(t => t.onlyColor), open = CONFIG.tiers.find(t => !t.onlyColor && !t.pickupOnly);
+  $("faqPack").textContent = pack && open ? `We keep FIU Navy / Gold sheets on the shelf all the time, so the ${pack.tag || pack.qty + "-card pack"} can be cut right away and priced for students. ` +
+    `Every other color is bought by the sheet when an order comes in, and one sheet makes ${open.qty} cards, so other colors start at ${open.qty}.` : ""; }
+$("faqUnpaid").textContent =`Nothing is cut until payment arrives. Orders that aren't paid within ${CONFIG.unpaidDays} days are cancelled, and you can always place a new one.`;
 $("form").action = "https://formsubmit.co/" + CONFIG.orderEmail;
 const t0 = CONFIG.tiers[0], best = CONFIG.tiers.reduce((a,b) => b.price/b.qty < a.price/a.qty ? b : a);
 $("fromPrice").textContent = `${t0.qty} cards for ${money(t0.price)} · as low as ${money(best.price/best.qty)} a card`;
