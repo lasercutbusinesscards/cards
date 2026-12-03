@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EdgeLab Business Cards</title>
+<meta name="description" content="Design and order laser-engraved two-color acrylic business cards, made at the EdgeLab. Every order supports the lab.">
+<meta property="og:title" content="Laser-engraved acrylic business cards | EdgeLab">
+<meta property="og:description" content="Two-color acrylic, about four times thicker than paper. Design yours online, picked up at the EdgeLab.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081E3F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='28' height='18' rx='3' fill='%23081E3F'/%3E%3Crect x='6' y='14' width='14' height='2' fill='%23D9AE57'/%3E%3Crect x='6' y='18' width='9' height='1.4' fill='%23D9AE57'/%3E%3Crect x='21' y='11' width='5' height='5' fill='%23D9AE57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="production.js"></script>
+<style>
+:root{
+  --bg:#F1F2F5; --surface:#FFFFFF; --ink:#141A2B; --muted:#5B6272; --line:#D6D9E0;
+  --navy:#081E3F; --accent:#B6862C; --accent-ink:#FFFFFF; --accent-soft:#F6EEDC; --field:#F7F8FA; --stage:#D9DCE3;
+  --ok:#1C7C4A; --ok-soft:#E1F3E9; --err:#C0392B; --err-soft:#FBE4E1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10131A; --surface:#1A1F2A; --ink:#E8EAF0; --muted:#9AA1B0; --line:#2E3545;
+    --navy:#06142B; --accent:#D9AE57; --accent-ink:#1A1405; --accent-soft:#3A2F17; --field:#222836; --stage:#262C3A;
+    --ok:#4CC98A; --ok-soft:#173528; --err:#FF7B6E; --err-soft:#3A1E1C;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ---------- hero ---------- */
+.top{background:radial-gradient(120% 140% at 85% 30%,#123266 0%,var(--navy) 55%);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 28px) 16px 34px;overflow:hidden}
+.top-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
+@media (min-width:880px){.top-in{grid-template-columns:1fr 1.05fr}.top{padding-bottom:46px}}
+.kicker{font:600 .85rem "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#D9AE57;margin:0 0 8px}
+.top h1{font:700 clamp(2rem,6vw,3.1rem)/1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 12px;letter-spacing:-.015em;max-width:15ch}
+.top .lede{margin:0;color:#C9D1E1;max-width:46ch;font-size:1.06rem}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
+.cta a{background:#D9AE57;color:#1A1405;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px}
+.cta a:hover{background:#E6BF6C}
+.cta span{color:#AEB8CC;font-size:.92rem}
+.fan{position:relative;height:clamp(190px,42vw,290px);max-width:520px;width:100%;justify-self:center}
+.fan svg{position:absolute;width:74%;left:13%;top:16%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));transition:transform .5s ease}
+.fan svg:nth-child(1){transform:rotate(-11deg) translate(-16%,-4%)}
+.fan svg:nth-child(2){transform:rotate(6deg) translate(15%,-12%)}
+.fan svg:nth-child(3){transform:rotate(-1.5deg) translate(0,10%)}
+@media (prefers-reduced-motion:no-preference){.fan:hover svg:nth-child(1){transform:rotate(-15deg) translate(-22%,-6%)}.fan:hover svg:nth-child(2){transform:rotate(10deg) translate(21%,-15%)}}
+.setup{background:#FFF4D6;color:#5A4300;border-bottom:1px solid #E7C76A;padding:10px 16px;font-size:.9rem;text-align:center}
+
+/* ---------- why ---------- */
+.why{max-width:1040px;margin:0 auto;padding:26px 16px 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.why div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.why h3{margin:0 0 4px;font:700 1.08rem/1.2 "Barlow Semi Condensed",sans-serif}
+.why h3 i{font-style:normal;color:var(--accent);margin-right:6px}
+.why p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.45}
+.sec{max-width:1040px;margin:0 auto;padding:30px 16px 0}
+.sec h2{font:700 clamp(1.4rem,4vw,1.8rem)/1.1 "Barlow Semi Condensed",sans-serif;margin:0 0 4px}
+.sec .sub{margin:0;color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0;padding:0;list-style:none;font-size:.93rem;color:var(--ink)}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:.78rem}
+
+/* ---------- faq ---------- */
+.faq{max-width:1040px;margin:0 auto;padding:34px 16px 0}
+.faq h2{font:700 clamp(1.4rem,4vw,1.8rem)/1.1 "Barlow Semi Condensed",sans-serif;margin:0 0 12px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:600;padding:13px 0;list-style-position:outside}
+.faq details p{margin:0 0 14px;color:var(--muted)}
+
+.wrap{max-width:1040px;margin:0 auto;padding:16px 16px 20px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:880px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.side{position:sticky;top:16px}}
+
+/* The card always sits on a light surface so dark acrylics read clearly in dark mode too */
+.stage{background:linear-gradient(160deg,#E7E9EE,#CDD1D9);border-radius:14px;padding:clamp(18px,5vw,34px);position:relative}
+#card{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.30))}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#5B6272;font-size:.95rem}
+.cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.85rem;color:var(--muted)}
+.proofnote{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.88rem;color:var(--muted)}
+.proofnote svg{flex:none;margin-top:2px;color:var(--ok)}
+.proofnote b{color:var(--ink)}
+.warn{margin-top:10px;font-size:.88rem;color:var(--err);background:var(--err-soft);border-radius:8px;padding:8px 10px}
+
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.summary h2{font:700 1.1rem/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 8px}
+.summary table{width:100%;border-collapse:collapse;font-size:.95rem}
+.summary td{padding:4px 0;vertical-align:top}
+.summary td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.summary tr.total td{border-top:1px solid var(--line);padding-top:8px;font-weight:700;font-size:1.1rem}
+.summary .fine{color:var(--muted);font-size:.83rem;margin:8px 0 0}
+
+form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px 18px}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:18px 0;min-width:0}
+fieldset.last{border-bottom:0}
+legend{font:700 1.15rem/1.2 "Barlow Semi Condensed",Barlow,sans-serif;padding:0;margin-bottom:10px;float:left;width:100%;display:flex;align-items:center;gap:10px}
+legend .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.8rem;flex:none}
+legend+*{clear:both}
+.hint{color:var(--muted);font-size:.88rem;margin:-2px 0 10px}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;min-width:0}
+.f>span{font-size:.85rem;color:var(--muted);font-weight:500}
+.f>span em{font-style:normal;color:var(--err)}
+.row{display:grid;grid-template-columns:5.5rem 1fr;gap:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 4.5rem 6rem;gap:10px}
+@media (max-width:420px){.row3{grid-template-columns:1fr 1fr}.row3 .f:first-child{grid-column:1/-1}}
+input[type=text],input[type=email],input[type=url],input[type=tel],textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 11px;width:100%;min-width:0}
+textarea{min-height:80px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.check span{line-height:1.3}
+.check.big{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--field);font-weight:500;font-size:.95rem;cursor:pointer}
+.seg label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+
+.file{position:relative;display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:10px;padding:12px;background:var(--field);cursor:pointer}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.file small{display:block;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;padding:0;cursor:pointer}
+
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.sw{position:relative;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--field);cursor:pointer}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.sw:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.chip{position:relative;aspect-ratio:7/4;border-radius:5px;border:1px solid rgba(0,0,0,.14);overflow:hidden}
+.chip::before{content:"";position:absolute;left:10%;top:44%;width:62%;height:7%;background:currentColor}
+.chip::after{content:"";position:absolute;left:10%;top:60%;width:38%;height:4%;background:currentColor;box-shadow:0 7px 0 currentColor}
+.sw b{font-size:.88rem;font-weight:600;line-height:1.15}
+.sw small{color:var(--muted);font-size:.78rem;line-height:1.2}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tier{position:relative;border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px;background:var(--field);cursor:pointer;text-align:center}
+.tier input{position:absolute;opacity:0;pointer-events:none}
+.tier:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.tier:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.tier .q{display:block;font:700 1.35rem/1 "Barlow Semi Condensed",sans-serif}
+.tier .ql{display:block;font-size:.78rem;color:var(--muted);margin-bottom:6px}
+.tier .p{display:block;font-weight:700;font-variant-numeric:tabular-nums}
+.tier .pc{display:block;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.pay{display:grid;gap:8px}
+.pay label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--field);cursor:pointer}
+.pay label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.pay small{display:block;color:var(--muted);font-size:.85rem}
+
+button.primary{width:100%;font:700 1.08rem Barlow,sans-serif;border-radius:10px;padding:15px 18px;cursor:pointer;border:0;background:var(--accent);color:var(--accent-ink)}
+button.primary[disabled]{opacity:.6;cursor:progress}
+.status{min-height:1.3em;margin-top:8px;font-size:.92rem}
+.status.err{color:var(--err)}
+.honey{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+
+.done{background:var(--ok-soft);border:1px solid var(--ok);color:var(--ink);border-radius:14px;padding:18px;margin-bottom:16px}
+.done h2{margin:0 0 6px;font:700 1.3rem "Barlow Semi Condensed",sans-serif;color:var(--ok)}
+.done p{margin:0 0 8px}
+.done .paybox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.done .paybox b{font-variant-numeric:tabular-nums}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+.bar .t{font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.bar .s{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
+.bar a{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;white-space:nowrap}
+@media (min-width:880px){.bar{display:none}}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 110px}
+@media (min-width:880px){footer{padding-bottom:36px}}
+</style>
+</head>
+<body>
+<div class="setup" id="setup" hidden></div>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <p class="kicker" id="kicker"></p>
+      <h1>Business cards people actually keep.</h1>
+      <p class="lede" id="tagline"></p>
+      <div class="cta"><a href="#design">Design your card</a><span id="fromPrice"></span></div>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+</header>
+
+<section class="why" aria-label="Why acrylic cards">
+  <div><h3><i>01</i>Feels substantial</h3><p>1/16" acrylic is about four times thicker than a paper card. It's the first thing people notice.</p></div>
+  <div><h3><i>02</i>Engraved, not printed</h3><p>The laser cuts through the top color to reveal a second one underneath. There's no ink to smudge or rub off.</p></div>
+  <div><h3><i>03</i>A QR code that scans</h3><p>Link to your site, or let people save your contact in one tap. We check it's big enough to scan once engraved.</p></div>
+  <div><h3><i>04</i>Made on campus</h3><p id="whyLab"></p></div>
+</section>
+
+<section class="sec" id="design">
+  <h2>Design yours</h2>
+  <p class="sub">Fill in your details and the preview updates as you type.</p>
+  <ol class="steps">
+    <li><b>1</b>Design it. The preview is your proof</li>
+    <li><b>2</b>Pay by Zelle or cash at the lab</li>
+    <li><b>3</b>We cut it once payment arrives</li>
+  </ol>
+</section>
+
+<div class="wrap">
+  <div class="done" id="done" hidden role="status">
+    <h2>Order received</h2>
+    <p>Your order number is <b id="doneId"></b>. A copy is on its way to your email.</p>
+    <div class="paybox" id="donePay"></div>
+    <p>We start cutting as soon as payment is received. <span id="doneLead"></span></p>
+    <button type="button" class="linkbtn" id="again">Start another order</button>
+  </div>
+
+  <div class="grid">
+    <aside class="side">
+      <div class="stage">
+        <svg id="card" viewBox="0 0 88.9 50.8" role="img" aria-label="Card preview: exactly what will be engraved"></svg>
+        <div class="loading" id="loading">Loading the card preview…</div>
+      </div>
+      <div class="cap"><span id="capColor"></span><span>3.5 × 2 in · 1/16" acrylic</span></div>
+      <p class="proofnote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>This preview is your proof.</b> We engrave exactly what's shown, so check every letter, number and link. Faded text is a sample and won't be engraved.</span></p>
+      <div class="warn" id="warn" hidden></div>
+
+      <div class="summary">
+        <h2>Your order</h2>
+        <table>
+          <tbody>
+            <tr><td id="sCards"></td><td id="sCardsP"></td></tr>
+            <tr id="sHelpRow" hidden><td>Design help / logo cleanup</td><td id="sHelpP"></td></tr>
+            <tr><td id="sShip"></td><td id="sShipP"></td></tr>
+            <tr class="total"><td>Total</td><td id="sTotal"></td></tr>
+          </tbody>
+        </table>
+        <p class="fine" id="leadNote"></p>
+      </div>
+    </aside>
+
+    <form id="form" method="POST" enctype="multipart/form-data" novalidate>
+      <!-- FormSubmit control fields (set at submit time) -->
+      <input type="hidden" name="_subject" id="fSubject">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="fNext">
+      <input type="hidden" name="_replyto" id="fReplyTo">
+      <input type="hidden" name="_autoresponse" id="fAuto">
+      <div class="honey" aria-hidden="true"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <!-- Computed order fields. FormSubmit emails a copy of every field to the CUSTOMER too,
+           so only customer-safe details go here. Staff-only material (laser files, cutting plan,
+           stock count, reorder link) travels inside the attached zip, which only the lab gets. -->
+      <input type="hidden" name="Order number" id="fOrderId">
+      <input type="hidden" name="Payment status" id="fStatus">
+      <input type="hidden" name="Amount due" id="fTotal">
+      <input type="hidden" name="Paying by" id="fPayBy">
+      <input type="hidden" name="Card color" id="fColor">
+      <input type="hidden" name="Quantity" id="fQty">
+      <input type="hidden" name="Price per card" id="fPer">
+      <input type="hidden" name="Cards subtotal" id="fSub">
+      <input type="hidden" name="Design help" id="fHelp">
+      <input type="hidden" name="Delivery" id="fDelivery">
+      <input type="hidden" name="Shipping charge" id="fShipP">
+      <input type="hidden" name="QR code content" id="fQr">
+      <input type="file" name="attachment" id="fProd" hidden>
+
+      <fieldset>
+        <legend><span class="n">1</span>What goes on the card</legend>
+        <label class="f"><span>Name <em>*</em></span><input type="text" id="name" name="Card - name" maxlength="40" autocomplete="name" required></label>
+        <label class="f"><span>Title</span><input type="text" id="title1" name="Card - title" maxlength="48" autocomplete="organization-title"></label>
+        <label class="f"><span>Company or department</span><input type="text" id="title2" name="Card - company" maxlength="48" autocomplete="organization"></label>
+        <div class="row">
+          <label class="f"><span>Label</span><input type="text" id="phoneLabel" name="Card - phone label" value="cell" maxlength="8" autocomplete="off"></label>
+          <label class="f"><span>Phone</span><input type="tel" id="phone" name="Card - phone" maxlength="24" autocomplete="tel"></label>
+        </div>
+        <label class="f"><span>Email</span><input type="email" id="email" name="Card - email" maxlength="48" autocomplete="email"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">2</span>Logo</legend>
+        <p class="hint">Your logo is engraved in the second color. Simple, high-contrast logos look best.</p>
+        <label class="file">
+          <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/gif">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+          <span><strong id="fileName">Upload a logo</strong><small>PNG, JPG or WebP, up to 5 MB</small></span>
+        </label>
+        <div id="logoTools" hidden>
+          <label class="f" style="margin-top:12px"><span>Detail level: <b id="thVal">128</b></span><input type="range" id="threshold" min="20" max="235" value="128"></label>
+          <label class="check"><input type="checkbox" id="invertLogo"><span>Engrave the light parts of my logo instead</span></label>
+          <button type="button" class="linkbtn" id="removeLogo">Remove logo</button>
+        </div>
+        <div id="logoTextWrap">
+          <label class="f" style="margin-top:12px"><span>No logo? Use initials instead</span><input type="text" id="logoText" name="Card - initials" maxlength="6" autocomplete="off"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">3</span>QR code</legend>
+        <div class="seg" role="radiogroup" aria-label="QR code content">
+          <label><input type="radio" name="QR code" value="Link" checked> Link</label>
+          <label><input type="radio" name="QR code" value="My contact"> My contact</label>
+          <label><input type="radio" name="QR code" value="None"> None</label>
+        </div>
+        <label class="f" id="qrUrlWrap" style="margin-top:12px"><span>Link (website, LinkedIn, Linktree…)</span><input type="url" id="qrUrl" maxlength="200" placeholder="https://" autocomplete="url"></label>
+        <p class="hint" id="qrContactHint" hidden style="margin-top:10px">Scanning saves your name, title, phone and email straight to their contacts.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">4</span>Color</legend>
+        <p class="hint">The first color is the card's surface. The second is what shows where it's engraved.</p>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Card color"></div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="round" name="Rounded corners" value="Yes" checked><span>Rounded corners</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">5</span>How many</legend>
+        <p class="hint" id="minNote"></p>
+        <div class="tiers" id="tiers" role="radiogroup" aria-label="Quantity"></div>
+        <label class="check" style="margin-top:12px" id="helpWrap"><input type="checkbox" id="help"><span>Add design help and logo cleanup (<b id="helpPrice"></b>). We'll redraw a blurry logo or tweak the layout and email you an updated preview before cutting.</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">6</span>Pickup or shipping</legend>
+        <div class="seg" role="radiogroup" aria-label="Delivery">
+          <label><input type="radio" name="deliveryMode" value="pickup" checked> <span id="pickupLabel"></span></label>
+          <label id="shipOpt"><input type="radio" name="deliveryMode" value="ship"> Ship it, <span id="shipLabel"></span></label>
+        </div>
+        <div class="addr" id="addr" hidden style="margin-top:12px">
+          <label class="f"><span>Street address <em>*</em></span><input type="text" id="a1" name="Ship - address" autocomplete="address-line1"></label>
+          <label class="f"><span>Apt, suite (optional)</span><input type="text" name="Ship - address 2" autocomplete="address-line2"></label>
+          <div class="row3">
+            <label class="f"><span>City <em>*</em></span><input type="text" id="aCity" name="Ship - city" autocomplete="address-level2"></label>
+            <label class="f"><span>State <em>*</em></span><input type="text" id="aState" name="Ship - state" maxlength="2" autocomplete="address-level1"></label>
+            <label class="f"><span>ZIP <em>*</em></span><input type="text" id="aZip" name="Ship - ZIP" inputmode="numeric" maxlength="10" autocomplete="postal-code"></label>
+          </div>
+          <p class="hint" style="margin:0">USPS Ground Advantage with tracking, US addresses only.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">7</span>How you'll pay</legend>
+        <p class="hint">No payment is taken on this site. After you order, pay one of these ways. Your cards are cut once payment is received.</p>
+        <div class="pay" role="radiogroup" aria-label="Payment method">
+          <label><input type="radio" name="payMethod" value="Zelle" checked><span><b>Zelle</b><small id="zelleNote"></small></span></label>
+          <label><input type="radio" name="payMethod" value="Cash at the lab"><span><b>Cash at the lab</b><small id="cashNote"></small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="last">
+        <legend><span class="n">8</span>Your contact info</legend>
+        <p class="hint">We'll send your order copy and payment details here.</p>
+        <div class="row2">
+          <label class="f"><span>Your name <em>*</em></span><input type="text" id="cName" name="Customer name" autocomplete="name" required></label>
+          <label class="f"><span>Phone</span><input type="tel" id="cPhone" name="Customer phone" autocomplete="tel"></label>
+        </div>
+        <label class="f"><span>Email <em>*</em></span><input type="email" id="cEmail" name="email" autocomplete="email" required></label>
+        <label class="f"><span>Anything else we should know?</span><textarea name="Notes" maxlength="1000" placeholder="Deadline, special requests…"></textarea></label>
+        <label class="check big"><input type="checkbox" id="proofOk" required><span><b>I've checked the preview.</b> Engrave exactly what it shows: spelling, phone number, email and QR link.</span></label>
+        <label class="check"><input type="checkbox" id="agree" required><span>I'll pay the total shown. My cards are cut only after payment is received.</span></label>
+        <button type="submit" class="primary" id="submitBtn" disabled>Place order</button>
+        <div class="status" id="status" role="status"></div>
+      </fieldset>
+    </form>
+  </div>
+</div>
+
+<section class="faq" aria-label="Questions">
+  <h2>Questions</h2>
+  <details><summary>How long does it take?</summary><p id="faqLead"></p></details>
+  <details><summary>How do I pay?</summary><p id="faqPay"></p></details>
+  <details><summary>What if I spot a mistake after ordering?</summary><p>Reply to your order email right away. Changes are easy before we cut. Once your cards are cut, a fix means a new order, so check the preview carefully.</p></details>
+  <details><summary>Why is the minimum 50 cards?</summary><p>Each order is set up and cut on its own sheets of acrylic, so very small runs aren't worth the setup. Bigger orders get a lower price per card.</p></details>
+  <details><summary>Where do I pick up my cards?</summary><p id="faqPickup"></p></details>
+  <details><summary>Will my logo look right?</summary><p>Logos are engraved in one color, so simple, high-contrast logos work best. Use the detail slider until the preview looks right. If your logo is blurry or complicated, add design help and we'll clean it up and send you a new preview before cutting.</p></details>
+</section>
+<footer id="foot"></footer>
+
+<div class="bar" id="bar"><span><span class="t" id="barTotal"></span><span class="s" id="barSub"></span></span><a href="#cName">Finish order</a></div>
+
+<script>
+/* =====================================================================
+   SHOP SETTINGS: edit these to change prices, colors, payment details,
+   or where orders go. Anything in [BRACKETS] must be filled in before launch.
+   ===================================================================== */
+const CONFIG = {
+  // Orders are emailed here by FormSubmit (formsubmit.co). The first order sends an
+  // activation email to this inbox; click "Activate" once and later orders flow through.
+  orderEmail: "lasercutbusinesscards@gmail.com",
+  shopName: "Honors College EdgeLab",
+  tagline: "Laser-engraved two-color acrylic, about four times thicker than paper. You design it here, and we cut it on campus at the EdgeLab.",
+  pickupWhere: "the EdgeLab (OE 165, MMC)",
+  labHours: "[LAB HOURS, e.g. Mon–Fri 10am–5pm]",
+  zelle: { to: "[ZELLE EMAIL OR PHONE]", name: "[NAME ZELLE SHOWS]" },
+  leadTime: "Ready 5–7 business days after payment is received.",
+  // Quantity tiers: total price for the cards (shipping extra)
+  tiers: [
+    {qty: 50,  price: 169},
+    {qty: 100, price: 299},
+    {qty: 250, price: 649}
+  ],
+  shippingEnabled: true,
+  shipping: {50: 14, 100: 18, 250: 28},   // flat USPS Ground Advantage by quantity
+  designHelp: 20,                         // set to 0 to hide the option
+  maxUploadMB: 5,
+  // Laser: EdgeLab Thunder Bolt, working area 508 × 305 mm (20.00 × 12.01 in)
+  bed:   {w: 508, h: 305},
+  stock: {name: "12 × 12 in", w: 304.8, h: 304.8},
+  extraCards: 0,                          // spare cards added to every run
+  // TroLase 1/16" 2-ply colors (surface / engraved core). Hex values are on-screen approximations.
+  // Every color listed here is a color the lab has to keep in stock, so keep the list short.
+  // reorder: link the lab uses to buy more of that color. Replace the searches with exact listings.
+  colors: [
+    {id:"navy-gold",      name:"Navy Blue / Gold",       cap:"#1E2A4A", core:"#D2AE5A"},
+    {id:"black-white",    name:"Black / White",          cap:"#15171A", core:"#F3F3F1"},
+    {id:"black-gold",     name:"Black / Gold",           cap:"#15171A", core:"#D2AE5A"},
+    {id:"orange-black",   name:"Orange / Black",         cap:"#F06A1D", core:"#15171A"},
+    {id:"sapphire-white", name:"Sapphire / White",       cap:"#1D3F8F", core:"#F3F3F1"},
+    {id:"white-black",    name:"White / Black",          cap:"#F3F3F1", core:"#15171A"}
+  ]
+  /* More TroLase pairs to offer later (move a line up into `colors`):
+    {id:"black-silver",   name:"Black / Silver",         cap:"#15171A", core:"#C3C7CC"},
+    {id:"orange-white",   name:"Orange / White",         cap:"#F06A1D", core:"#F3F3F1"},
+    {id:"blue-white",     name:"Blue / White",           cap:"#1F62B0", core:"#F3F3F1"},
+    {id:"red-white",      name:"Red / White",            cap:"#C4182F", core:"#F3F3F1"},
+    {id:"burgundy-white", name:"Burgundy / White",       cap:"#6B1C2C", core:"#F3F3F1"},
+    {id:"evergreen-white",name:"Evergreen / White",      cap:"#1F4E3B", core:"#F3F3F1"},
+    {id:"smoke-white",    name:"Smoke Grey / White",     cap:"#6C7178", core:"#F3F3F1"},
+    {id:"carbon-white",   name:"Carbon / White",         cap:"#2C2D30", core:"#F3F3F1"},
+    {id:"walnut-white",   name:"English Walnut / White", cap:"#5A3A26", core:"#F3F3F1"},
+    {id:"maple-black",    name:"Maple / Black",          cap:"#DDBF8E", core:"#15171A"}
+  */
+};
+// Default reorder link: an Amazon search for that exact TroLase color and size.
+CONFIG.colors.forEach(c => { if (!c.reorder) c.reorder = "https://www.amazon.com/s?k=" +
+  encodeURIComponent(`TroLase ${c.name.replace(" / ", " ")} 1/16 12x12 2-ply acrylic`); });
+/* ===================================================================== */
+
+(function(){
+const P = window.CardProduction;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + (Math.round(n*100)/100).toFixed(n%1 ? 2 : 0);
+const val = id => $(id).value.trim();
+const lum = hex => { const n = parseInt(hex.slice(1),16); return .299*(n>>16) + .587*(n>>8&255) + .114*(n&255); };
+let logoImg = null, logo = null, logoFile = null, ready = false, lastCard = null;
+
+/* ---------- static text ---------- */
+// Unfilled "[...]" settings never reach customers: they read a plain fallback instead.
+const isSet = v => !!v && !/^\[.*\]$/.test(v);
+const ZELLE_TO = isSet(CONFIG.zelle.to)
+  ? CONFIG.zelle.to + (isSet(CONFIG.zelle.name) ? ` (${CONFIG.zelle.name})` : "")
+  : "the EdgeLab's Zelle (we'll email you the details)";
+const HOURS = isSet(CONFIG.labHours) ? CONFIG.labHours : "during open lab hours";
+$("kicker").textContent = CONFIG.shopName;
+$("tagline").textContent = CONFIG.tagline;
+$("minNote").textContent = `Minimum order is ${CONFIG.tiers[0].qty} cards.`;
+$("pickupLabel").textContent = `Pick up at ${CONFIG.pickupWhere}, free`;
+$("zelleNote").textContent = `Send the total to ${ZELLE_TO} with your order number in the memo.`;
+$("cashNote").textContent = `Bring the total to ${CONFIG.pickupWhere}, ${HOURS}.`;
+$("leadNote").textContent = CONFIG.leadTime + " Nothing is charged on this site.";
+$("foot").textContent = `Made at the ${CONFIG.shopName}. Every order helps fund the lab.`;
+$("form").action = "https://formsubmit.co/" + CONFIG.orderEmail;
+const t0 = CONFIG.tiers[0], best = CONFIG.tiers.reduce((a,b) => b.price/b.qty < a.price/a.qty ? b : a);
+$("fromPrice").textContent = `${t0.qty} cards for ${money(t0.price)} · as low as ${money(best.price/best.qty)} a card`;
+$("whyLab").textContent = `Every card is cut on the ${CONFIG.shopName}'s laser by students who run the lab, and every order helps fund the makerspace.`;
+$("faqLead").textContent = `${CONFIG.leadTime} The clock starts when your payment arrives, not when you order.`;
+$("faqPay").textContent = `Nothing is charged on this site. After you order, pay by Zelle to ${ZELLE_TO} with your order number in the memo, or bring cash to ${CONFIG.pickupWhere}, ${HOURS}. We start cutting as soon as payment is received.`;
+$("faqPickup").textContent = `At ${CONFIG.pickupWhere}, ${HOURS}. We'll email you when your cards are ready.` + (CONFIG.shippingEnabled ? " You can also have them shipped by USPS with tracking." : "");
+if (!CONFIG.shippingEnabled) $("shipOpt").hidden = true;
+if (!CONFIG.designHelp) $("helpWrap").hidden = true; else $("helpPrice").textContent = "+" + money(CONFIG.designHelp);
+// Staff-only: unfinished settings are flagged on a local copy or with ?staff in the URL, never to customers.
+const unfilled = JSON.stringify(CONFIG).match(/\[[A-Z][^\]]*\]/g);
+const staffView = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || new URLSearchParams(location.search).has("staff");
+if (unfilled && staffView) { $("setup").hidden = false; $("setup").textContent = "Staff note: fill in " + [...new Set(unfilled)].join(", ") + " in CONFIG before sharing this page."; }
+
+/* ---------- choices ---------- */
+$("swatches").innerHTML = CONFIG.colors.map((c,i) => {
+  const [a,b] = c.name.split(" / ");
+  return `<label class="sw"><input type="radio" name="colorChoice" value="${c.id}"${i===0?" checked":""}>
+    <span class="chip" style="background:${c.cap};color:${c.core}"></span>
+    <b>${esc(a)}</b><small>engraves ${esc(b.toLowerCase())}</small></label>`; }).join("");
+$("tiers").innerHTML = CONFIG.tiers.map((t,i) =>
+  `<label class="tier"><input type="radio" name="tierChoice" value="${t.qty}"${i===0?" checked":""}>
+    <span class="q">${t.qty}</span><span class="ql">cards</span>
+    <span class="p">${money(t.price)}</span><span class="pc">${money(t.price/t.qty)} each</span></label>`).join("");
+
+const color = () => CONFIG.colors.find(c => c.id === document.querySelector("input[name=colorChoice]:checked").value);
+const tier = () => CONFIG.tiers.find(t => t.qty === +document.querySelector("input[name=tierChoice]:checked").value);
+const qrMode = () => document.querySelector("input[name='QR code']:checked").value;
+const shipping = () => CONFIG.shippingEnabled && document.querySelector("input[name=deliveryMode]:checked").value === "ship";
+const payMethod = () => document.querySelector("input[name=payMethod]:checked").value;
+function totals(){
+  const t = tier(), help = $("help").checked ? CONFIG.designHelp : 0, ship = shipping() ? CONFIG.shipping[t.qty] : 0;
+  return {t, help, ship, total: t.price + help + ship};
+}
+
+/* ---------- the card ---------- */
+function spec(placeholders){
+  const col = color();
+  return {
+    name: val("name"), title: val("title1"), company: val("title2"),
+    phoneLabel: val("phoneLabel"), phone: val("phone"), email: val("email"),
+    initials: val("logoText"), qrMode: qrMode(), qrUrl: val("qrUrl"),
+    round: $("round").checked, logo,
+    // Phones read dark-on-light best: when the surface is darker than the engraved
+    // color, engrave the QR background and leave the modules as surface.
+    qrInvert: lum(col.cap) < lum(col.core),
+    placeholders
+  };
+}
+
+function render(){
+  const col = color();
+  if (ready) {
+    const preview = P.buildCard(spec(true));
+    $("card").innerHTML = P.previewSVG(preview, col);
+    lastCard = P.buildCard(spec(false));
+    const msgs = lastCard.warnings.slice();
+    $("warn").hidden = !msgs.length; $("warn").textContent = msgs.join(" ");
+  }
+  $("logoTextWrap").hidden = !!logo;
+  const m = qrMode(); $("qrUrlWrap").hidden = m !== "Link"; $("qrContactHint").hidden = m !== "My contact";
+  $("addr").hidden = !shipping();
+  $("capColor").textContent = col.name;
+  const {t, help, ship, total} = totals();
+  $("sCards").textContent = `${t.qty} cards · ${money(t.price/t.qty)} each`;
+  $("sCardsP").textContent = money(t.price);
+  $("sHelpRow").hidden = !help; $("sHelpP").textContent = money(help);
+  $("sShip").textContent = shipping() ? "USPS Ground Advantage" : "Pickup at the lab";
+  $("sShipP").textContent = ship ? money(ship) : "Free";
+  $("sTotal").textContent = money(total);
+  if (CONFIG.shippingEnabled) $("shipLabel").textContent = money(CONFIG.shipping[t.qty]);
+  $("barTotal").textContent = money(total);
+  $("barSub").textContent = `${t.qty} cards · ${col.name}`;
+}
+
+/* ---------- inputs ---------- */
+const relogo = () => { logo = logoImg ? P.vectorizeLogo(logoImg, +$("threshold").value, $("invertLogo").checked) : null; };
+const setStatus = (t, err) => { const s = $("status"); s.textContent = t; s.className = "status" + (err ? " err" : ""); };
+let cNameTouched = false, cEmailTouched = false;
+$("cName").addEventListener("input", () => cNameTouched = true);
+$("cEmail").addEventListener("input", () => cEmailTouched = true);
+$("form").addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "threshold") { $("thVal").textContent = t.value; relogo(); }
+  if (t.id === "invertLogo") relogo();
+  if (t.id === "name" && !cNameTouched) $("cName").value = t.value;
+  if (t.id === "email" && !cEmailTouched) $("cEmail").value = t.value;
+  setStatus(""); render();
+});
+$("form").addEventListener("change", render);
+$("logoFile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > CONFIG.maxUploadMB * 1048576) { setStatus(`That logo is over ${CONFIG.maxUploadMB} MB. Please upload a smaller image.`, true); e.target.value = ""; return; }
+  const img = new Image();
+  img.onload = () => { logoImg = img; logoFile = f; relogo();
+    setStatus(logo ? "" : "Couldn't find any dark shapes. Try the detail slider, or engrave the light parts instead.", !logo);
+    $("fileName").textContent = f.name; $("logoTools").hidden = false; render(); };
+  img.onerror = () => { setStatus("That file couldn't be read as an image. Try a PNG or JPG.", true); e.target.value = ""; };
+  img.src = URL.createObjectURL(f);
+});
+$("removeLogo").addEventListener("click", () => {
+  logoImg = null; logo = null; logoFile = null; $("logoFile").value = ""; $("fileName").textContent = "Upload a logo"; $("logoTools").hidden = true; setStatus(""); render();
+});
+
+/* ---------- submit ---------- */
+function bad(el, msg){ setStatus(msg, true); el.focus(); el.scrollIntoView({block:"center", behavior:"smooth"}); return false; }
+function validate(){
+  if (!val("name")) return bad($("name"), "Add the name that goes on the card.");
+  if (qrMode() === "Link" && !/^https?:\/\/\S+\.\S+/i.test(val("qrUrl"))) return bad($("qrUrl"), "Add the full link for your QR code, starting with https://, or pick another QR option.");
+  if (lastCard && lastCard.qr && lastCard.qr.error) return bad($("qrUrl"), "That QR content is too long. Try a shorter link.");
+  if (shipping()) for (const id of ["a1","aCity","aState","aZip"]) if (!val(id)) return bad($(id), "Add your full shipping address, or switch to pickup.");
+  if (!val("cName")) return bad($("cName"), "Add your name so we know who the order is for.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("cEmail"))) return bad($("cEmail"), "Add a valid email so we can send your order copy.");
+  if (!$("proofOk").checked) return bad($("proofOk"), "Please check the preview and tick the box. It's your proof.");
+  if (!$("agree").checked) return bad($("agree"), "Please confirm you'll pay before your cards are cut.");
+  return true;
+}
+
+function payInstructions(id, total, method){
+  return method === "Zelle"
+    ? `Pay by Zelle: send ${money(total)} to ${ZELLE_TO}. Put ${id} in the memo.`
+    : `Pay cash at the lab: bring ${money(total)} to ${CONFIG.pickupWhere}, ${HOURS}. Mention order ${id}.`;
+}
+
+// Staff-only cutting sheet. Lives inside the zip, so customers never see it.
+function readme(id, col, plan, files, total, method, help){
+  return [
+    `EDGELAB CARD ORDER ${id}  (staff only)`,
+    `============================================================`,
+    `PAYMENT: UNPAID. Do not cut until ${money(total)} is received by ${method}.`,
+    method === "Zelle" ? `         Match the Zelle memo to ${id}.` : `         Collect cash at the lab and note it on the order.`,
+    help ? `DESIGN HELP ORDERED: clean up the logo/layout, email the customer a new preview, and wait for their OK before cutting.` : ``,
+    ``,
+    `CUSTOMER: ${val("cName")} <${val("cEmail")}>${val("cPhone") ? "  " + val("cPhone") : ""}`,
+    `DELIVERY: ${shipping() ? "Ship (USPS Ground Advantage)" : "Pickup at " + CONFIG.pickupWhere}`,
+    ``,
+    `STOCK`,
+    `  Color:  ${col.name}, TroLase 1/16" 2-ply`,
+    `  Sheets: ${plan.sheets} x ${CONFIG.stock.name}`,
+    `  Reorder this color: ${col.reorder}`,
+    ``,
+    `CUTTING PLAN: ${plan.summary}`,
+    ...files.filter(f => f.runs).map(f => `  - ${f.filename}\r\n      run ${f.runs} time(s), ${f.cards} cards per run`),
+    `  - ${files.find(f => !f.runs).filename}\r\n      one card, for a test cut or a single reprint`,
+    ``,
+    `LIGHTBURN`,
+    `  Black = Fill (engrave). Red = Line (cut). Run engrave BEFORE cut.`,
+    `  All text is already converted to outlines. Bed: Thunder Bolt 508 x 305 mm.`,
+    `  Sheet goes in the top-left corner, colored side up, film on.`,
+    ``,
+    `If the files ever need rebuilding, ${id}_order.json has the full card design.`
+  ].filter(l => l !== null).join("\r\n");
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!ready) { setStatus("The preview is still loading. Try again in a moment.", true); return; }
+  if (!validate()) return;
+  const col = color(), {t, help, ship, total} = totals(), method = payMethod();
+  const id = "BC-" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+  $("submitBtn").disabled = true; setStatus("Preparing your laser files…");
+
+  let out;
+  try {
+    out = P.productionFiles(lastCard, { orderId: id, colorName: col.name, qty: t.qty,
+      stock: CONFIG.stock, bed: CONFIG.bed, extraCards: CONFIG.extraCards });
+  } catch (err) { $("submitBtn").disabled = false; setStatus("Something went wrong preparing the files: " + err.message, true); return; }
+
+  $("fOrderId").value = id;
+  $("fStatus").value = `Unpaid. Cards are cut once ${money(total)} is received.`;
+  $("fTotal").value = money(total);
+  $("fPayBy").value = method;
+  $("fColor").value = col.name;
+  $("fQty").value = t.qty;
+  $("fPer").value = money(t.price / t.qty);
+  $("fSub").value = money(t.price);
+  $("fHelp").value = help ? money(help) + " (we'll email you an updated preview before cutting)" : "No";
+  $("fDelivery").value = shipping() ? "Ship (USPS Ground Advantage)" : `Pickup at ${CONFIG.pickupWhere}`;
+  $("fShipP").value = ship ? money(ship) : "$0";
+  $("fQr").value = lastCard.qrText || "None";
+  // The subject line only goes to the lab, so it can carry staff details.
+  $("fSubject").value = `UNPAID ${id} · ${val("cName")} · ${t.qty} × ${col.name} · ${money(total)} by ${method} · ${out.plan.sheets} sheet${out.plan.sheets === 1 ? "" : "s"}`;
+  $("fReplyTo").value = val("cEmail");
+  $("fNext").value = location.href.split(/[?#]/)[0] + "?ordered=" + encodeURIComponent(id) + "&total=" + total + "&pay=" + encodeURIComponent(method);
+  $("fAuto").value = `Thanks for your order! Your order number is ${id}. Total: ${money(total)}.\n\n` +
+    payInstructions(id, total, method) + `\n\nYour cards are cut once payment is received. ${CONFIG.leadTime}\n` +
+    `A copy of your order is below. - ${CONFIG.shopName}`;
+
+  // Bundle the laser files, a cutting sheet, and the order data into one zip for the lab.
+  try {
+    const zip = new JSZip(), slug = (val("name") || "card").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "card";
+    out.files.forEach(f => zip.file(f.filename, f.content));
+    zip.file(`${id}_READ-ME-FIRST.txt`, readme(id, col, out.plan, out.files, total, method, help));
+    zip.file(`${id}_order.json`, JSON.stringify({ id, color: col, qty: t.qty, total, payMethod: method, plan: out.plan, spec: spec(false) }, null, 1));
+    if (logoFile) zip.file(`${id}_original-logo_${logoFile.name.replace(/[^\w.-]+/g, "_")}`, logoFile);
+    const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
+    const dt = new DataTransfer();
+    dt.items.add(new File([blob], `${id}-${slug}-laser-files.zip`, { type: "application/zip" }));
+    $("fProd").files = dt.files;
+  } catch (err) { /* very old browsers: the order still sends; the lab can rebuild files from the email details */ }
+
+  // Keep the email tidy: leave out on-page controls and anything left blank.
+  const form = $("form");
+  form.querySelectorAll("input[name=colorChoice],input[name=tierChoice],input[name=deliveryMode],input[name=payMethod],input[name='QR code']")
+    .forEach(el => el.disabled = true);
+  form.querySelectorAll("input[type=text],input[type=tel],input[type=email],input[type=url],textarea").forEach(el => {
+    if (el.name && !el.name.startsWith("_") && el.name !== "email" && !el.value.trim()) el.disabled = true;
+  });
+  if (!shipping()) $("addr").querySelectorAll("input").forEach(el => el.disabled = true);
+  if (!$("fProd").files.length) $("fProd").disabled = true;
+
+  setStatus("Sending your order…");
+  HTMLFormElement.prototype.submit.call(form);
+});
+
+/* ---------- after ordering ---------- */
+$("again").addEventListener("click", () => { history.replaceState(null, "", location.pathname); $("done").hidden = true; window.scrollTo({top:0, behavior:"smooth"}); });
+const qs = new URLSearchParams(location.search);
+if (qs.get("ordered")) {
+  const id = qs.get("ordered"), total = +qs.get("total") || 0, method = qs.get("pay") || "Zelle";
+  $("doneId").textContent = id;
+  $("donePay").textContent = payInstructions(id, total, method);
+  $("doneLead").textContent = CONFIG.leadTime;
+  $("done").hidden = false;
+}
+// Coming back with the browser's Back button: undo the tidy-up so the form works again.
+window.addEventListener("pageshow", () => {
+  $("form").querySelectorAll("[disabled]").forEach(el => { if (el.id !== "submitBtn") el.disabled = false; });
+  if (ready) $("submitBtn").disabled = false;
+});
+
+render();
+// Hero: three sample cards drawn by the same engine that makes the laser files.
+function drawFan(){
+  const pick = id => CONFIG.colors.find(c => c.id === id) || CONFIG.colors[0];
+  const samples = [
+    [pick("black-white"),    {name:"Jordan Reyes", title:"Software Engineer", company:"Brightline Labs", phoneLabel:"cell", phone:"305.555.0119", email:"jordan@example.com", initials:"JR", qrMode:"Link", qrUrl:"https://example.com/jordan"}],
+    [pick("orange-black"),   {name:"Ana Torres", title:"Architect", company:"Torres Studio", phoneLabel:"office", phone:"786.555.0142", email:"ana@example.com", initials:"AT", qrMode:"Link", qrUrl:"https://example.com/ana"}],
+    [pick("navy-gold"),      {name:"Maria Lopez", title:"Marine Biologist", company:"Coastal Research Group", phoneLabel:"cell", phone:"305.555.0187", email:"maria@example.com", initials:"ML", qrMode:"My contact"}]
+  ];
+  $("fan").innerHTML = samples.map(([col, s]) => {
+    const card = P.buildCard(Object.assign({round:true, qrInvert: lum(col.cap) < lum(col.core)}, s));
+    return `<svg viewBox="0 0 88.9 50.8">${P.previewSVG(card, col, {showCut:false})}</svg>`;
+  }).join("");
+}
+
+P.loadFonts().then(() => {
+  ready = true; $("loading").hidden = true; $("submitBtn").disabled = false; render(); drawFan();
+}).catch(() => {
+  $("loading").textContent = "The card preview couldn't load. Check your connection and refresh.";
+  setStatus("The preview needs to load before you can order. Refresh the page to try again.", true);
+});
+})();
+</script>
+</body>
+</html>
