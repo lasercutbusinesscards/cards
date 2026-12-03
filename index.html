@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EdgeLab Business Cards</title>
-<meta name="description" content="Design and order laser-engraved two-color acrylic business cards, made at the EdgeLab. Every order supports the lab.">
+<meta name="description" content="Design and order laser-engraved two-layer acrylic business cards, made at the EdgeLab. No paint, no ink. Every order supports the lab.">
 <meta property="og:title" content="Laser-engraved acrylic business cards | EdgeLab">
-<meta property="og:description" content="Two-color acrylic, about four times thicker than paper. Design yours online, picked up at the EdgeLab.">
+<meta property="og:description" content="Two-layer acrylic, laser-engraved, about four times thicker than paper. Design yours online, picked up at the EdgeLab.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#081E3F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='28' height='18' rx='3' fill='%23081E3F'/%3E%3Crect x='6' y='14' width='14' height='2' fill='%23D9AE57'/%3E%3Crect x='6' y='18' width='9' height='1.4' fill='%23D9AE57'/%3E%3Crect x='21' y='11' width='5' height='5' fill='%23D9AE57'/%3E%3C/svg%3E">
@@ -189,7 +189,7 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 1
 
 <section class="why" aria-label="Why acrylic cards">
   <div><h3><i>01</i>Feels substantial</h3><p>1/16" acrylic is about four times thicker than a paper card. It's the first thing people notice.</p></div>
-  <div><h3><i>02</i>Engraved, not printed</h3><p>The laser cuts through the top color to reveal a second one underneath. There's no ink to smudge or rub off.</p></div>
+  <div><h3><i>02</i>Two layers, no paint</h3><p>Each card is two layers of acrylic fused together. The laser removes the top layer to reveal the color underneath, so there's no paint or ink to chip, smudge or fade.</p></div>
   <div><h3><i>03</i>A QR code that scans</h3><p>Link to your site, or let people save your contact in one tap. We check it's big enough to scan once engraved.</p></div>
   <div><h3><i>04</i>Made on campus</h3><p id="whyLab"></p></div>
 </section>
@@ -305,7 +305,7 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 1
 
       <fieldset>
         <legend><span class="n">4</span>Color</legend>
-        <p class="hint">The first color is the card's surface. The second is what shows where it's engraved.</p>
+        <p class="hint">Every card is cut from two-layer acrylic: the first color is the surface, and the laser cuts through it to show the second. Both colors are the plastic itself, never paint. Screens vary a little, but the preview is close to the real sheet.</p>
         <div class="swatches" id="swatches" role="radiogroup" aria-label="Card color"></div>
         <label class="check" style="margin-top:12px"><input type="checkbox" id="round" name="Rounded corners" value="Yes" checked><span>Rounded corners</span></label>
       </fieldset>
@@ -369,6 +369,7 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 16px 1
   <details><summary>What if I spot a mistake after ordering?</summary><p>Reply to your order email right away. Changes are easy before we cut. Once your cards are cut, a fix means a new order, so check the preview carefully.</p></details>
   <details><summary>Why is the minimum 50 cards?</summary><p>Each order is set up and cut on its own sheets of acrylic, so very small runs aren't worth the setup. Bigger orders get a lower price per card.</p></details>
   <details><summary>Where do I pick up my cards?</summary><p id="faqPickup"></p></details>
+  <details><summary>Is anything painted or printed?</summary><p>No. Each color pair is a sheet of two-layer acrylic. The laser removes the top layer wherever there's text, a logo or a QR code, and the second color shows through. Since the color goes all the way through that layer, it won't chip, rub off or fade. It also means each card has exactly two colors, the pair you pick.</p></details>
   <details><summary>Will my logo look right?</summary><p>Logos are engraved in one color, so simple, high-contrast logos work best. Use the detail slider until the preview looks right. If your logo is blurry or complicated, add design help and we'll clean it up and send you a new preview before cutting.</p></details>
 </section>
 <footer id="foot"></footer>
@@ -385,7 +386,7 @@ const CONFIG = {
   // activation email to this inbox; click "Activate" once and later orders flow through.
   orderEmail: "lasercutbusinesscards@gmail.com",
   shopName: "Honors College EdgeLab",
-  tagline: "Laser-engraved two-color acrylic, about four times thicker than paper. You design it here, and we cut it on campus at the EdgeLab.",
+  tagline: "Laser-engraved two-layer acrylic, about four times thicker than paper. No paint, no ink. You design it here, and we cut it on campus at the EdgeLab.",
   pickupWhere: "the EdgeLab (OE 165, MMC)",
   labHours: "[LAB HOURS, e.g. Mon–Fri 10am–5pm]",
   zelle: { to: "[ZELLE EMAIL OR PHONE]", name: "[NAME ZELLE SHOWS]" },
@@ -402,35 +403,32 @@ const CONFIG = {
   maxUploadMB: 5,
   // Laser: EdgeLab Thunder Bolt, working area 508 × 305 mm (20.00 × 12.01 in)
   bed:   {w: 508, h: 305},
+  // Material: two-layer engraving acrylic. The laser removes the surface layer to show the core.
+  // Nothing is painted, so each color pair below is one specific sheet the lab buys.
+  // Supplier: Johnson Plastics Plus (jpplus.com), Rowmark LaserMax 1/16" 2-ply, 12 × 24 in "Quarter" sheet.
+  // A 12 × 24 sheet doesn't fit the Bolt, so split it into two 12 × 12 halves (score and snap).
+  // Each half is one laser sheet (15 cards). Price Dec 2026: $22.08 a sheet, $19.87 each for 40+.
+  material: {brand: "Rowmark LaserMax 1/16\" 2-ply", buy: "12 × 24 in sheet", halvesPerBuy: 2,
+             link: sku => "https://www.jpplus.com/rowmark-lasermax-engraving-plastic?sku=" + sku},
   stock: {name: "12 × 12 in", w: 304.8, h: 304.8},
   extraCards: 0,                          // spare cards added to every run
-  // TroLase 1/16" 2-ply colors (surface / engraved core). Hex values are on-screen approximations.
-  // Every color listed here is a color the lab has to keep in stock, so keep the list short.
-  // reorder: link the lab uses to buy more of that color. Replace the searches with exact listings.
+  // name: what customers see. material + sku: the exact sheet to buy. cap / core: sampled from the
+  // supplier's swatches (surface / engraved color). Every color here must be kept in stock.
   colors: [
-    {id:"navy-gold",      name:"Navy Blue / Gold",       cap:"#1E2A4A", core:"#D2AE5A"},
-    {id:"black-white",    name:"Black / White",          cap:"#15171A", core:"#F3F3F1"},
-    {id:"black-gold",     name:"Black / Gold",           cap:"#15171A", core:"#D2AE5A"},
-    {id:"orange-black",   name:"Orange / Black",         cap:"#F06A1D", core:"#15171A"},
-    {id:"sapphire-white", name:"Sapphire / White",       cap:"#1D3F8F", core:"#F3F3F1"},
-    {id:"white-black",    name:"White / Black",          cap:"#F3F3F1", core:"#15171A"}
+    {id:"navy-gold",      name:"Navy / Gold",           material:"Celestial Blue/Gold",  sku:"LM922577-QTR", cap:"#263149", core:"#D8B46C"},
+    {id:"black-white",    name:"Black / White",         material:"Matte Black/White",    sku:"LM922402-QTR", cap:"#181818", core:"#FAFAF8"},
+    {id:"black-gold",     name:"Black / Gold",          material:"Matte Black/Gold",     sku:"LM922417-QTR", cap:"#181818", core:"#D8B46C"},
+    {id:"orange-black",   name:"Orange / Black",        material:"Vibrant Orange/Black", sku:"LM922624-QTR", cap:"#E45418", core:"#241818"},
+    {id:"sapphire-white", name:"Sapphire Blue / White", material:"Sapphire Blue/White",  sku:"LM922502-QTR", cap:"#00549C", core:"#FAFAF8"},
+    {id:"white-black",    name:"White / Black",         material:"White/Black",          sku:"LM922204-QTR", cap:"#FAFAF8", core:"#241818"}
   ]
-  /* More TroLase pairs to offer later (move a line up into `colors`):
-    {id:"black-silver",   name:"Black / Silver",         cap:"#15171A", core:"#C3C7CC"},
-    {id:"orange-white",   name:"Orange / White",         cap:"#F06A1D", core:"#F3F3F1"},
-    {id:"blue-white",     name:"Blue / White",           cap:"#1F62B0", core:"#F3F3F1"},
-    {id:"red-white",      name:"Red / White",            cap:"#C4182F", core:"#F3F3F1"},
-    {id:"burgundy-white", name:"Burgundy / White",       cap:"#6B1C2C", core:"#F3F3F1"},
-    {id:"evergreen-white",name:"Evergreen / White",      cap:"#1F4E3B", core:"#F3F3F1"},
-    {id:"smoke-white",    name:"Smoke Grey / White",     cap:"#6C7178", core:"#F3F3F1"},
-    {id:"carbon-white",   name:"Carbon / White",         cap:"#2C2D30", core:"#F3F3F1"},
-    {id:"walnut-white",   name:"English Walnut / White", cap:"#5A3A26", core:"#F3F3F1"},
-    {id:"maple-black",    name:"Maple / Black",          cap:"#DDBF8E", core:"#15171A"}
+  /* More LaserMax 1/16" 2-ply pairs (12 × 24 SKUs). Sample the swatch on jpplus.com for cap/core first:
+    Crimson/White LM922602-QTR · Patriot Blue/White LM922552-QTR · Kelley Green/White LM922932-QTR
+    Tangerine/White LM922612-QTR · Gloss Black/Gold LM922427-QTR · Matte Black/Silver LM922413-QTR
+    Smoke Grey/White LM922312-QTR · Port Wine/Gold LM922677-QTR · Verde Green/Gold LM922937-QTR
   */
 };
-// Default reorder link: an Amazon search for that exact TroLase color and size.
-CONFIG.colors.forEach(c => { if (!c.reorder) c.reorder = "https://www.amazon.com/s?k=" +
-  encodeURIComponent(`TroLase ${c.name.replace(" / ", " ")} 1/16 12x12 2-ply acrylic`); });
+CONFIG.colors.forEach(c => { c.reorder = CONFIG.material.link(c.sku); });
 /* ===================================================================== */
 
 (function(){
@@ -583,20 +581,22 @@ function payInstructions(id, total, method){
 
 // Staff-only cutting sheet. Lives inside the zip, so customers never see it.
 function readme(id, col, plan, files, total, method, help){
+  const buys = Math.ceil(plan.sheets / CONFIG.material.halvesPerBuy);
   return [
     `EDGELAB CARD ORDER ${id}  (staff only)`,
     `============================================================`,
     `PAYMENT: UNPAID. Do not cut until ${money(total)} is received by ${method}.`,
     method === "Zelle" ? `         Match the Zelle memo to ${id}.` : `         Collect cash at the lab and note it on the order.`,
-    help ? `DESIGN HELP ORDERED: clean up the logo/layout, email the customer a new preview, and wait for their OK before cutting.` : ``,
+    help ? `DESIGN HELP ORDERED: clean up the logo/layout, email the customer a new preview, and wait for their OK before cutting.` : null,
     ``,
     `CUSTOMER: ${val("cName")} <${val("cEmail")}>${val("cPhone") ? "  " + val("cPhone") : ""}`,
     `DELIVERY: ${shipping() ? "Ship (USPS Ground Advantage)" : "Pickup at " + CONFIG.pickupWhere}`,
     ``,
-    `STOCK`,
-    `  Color:  ${col.name}, TroLase 1/16" 2-ply`,
-    `  Sheets: ${plan.sheets} x ${CONFIG.stock.name}`,
-    `  Reorder this color: ${col.reorder}`,
+    `STOCK (two-layer acrylic, nothing to paint)`,
+    `  Sheet:  ${CONFIG.material.brand}, ${col.material}, item ${col.sku}`,
+    `  Uses:   ${plan.sheets} x ${CONFIG.stock.name} half-sheet${plan.sheets === 1 ? "" : "s"}` +
+      ` = ${buys} x ${CONFIG.material.buy}${buys === 1 ? "" : "s"} (score and snap each one in half)`,
+    `  Buy more of this exact color: ${col.reorder}`,
     ``,
     `CUTTING PLAN: ${plan.summary}`,
     ...files.filter(f => f.runs).map(f => `  - ${f.filename}\r\n      run ${f.runs} time(s), ${f.cards} cards per run`),
