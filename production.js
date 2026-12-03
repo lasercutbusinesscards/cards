@@ -16,7 +16,7 @@
 
   const IN = 25.4;
   const CARD_W = 88.9, CARD_H = 50.8;
-  const ENGRAVE = "#000000", CUT = "#FF0000";
+  const ENGRAVE = "#000000", CUT = "#FF0000", EDGE = "#0000FF";
 
   /* ---------- fonts ---------- */
   // Same Google fonts the preview always used, served as WOFF (opentype.js can't read WOFF2).
@@ -274,7 +274,10 @@
   }
 
   /* ---------- sheets ---------- */
-  // How many cards fit on a stock sheet, trying both orientations.
+  // The card grid for a stock sheet. stock.grid = {cols, rows, rotated} fixes the grid
+  // (e.g. 5 × 5 on a 12 × 20 sheet, so packs of 25/50/100 are whole sheets); without it,
+  // the most cards that fit, trying both orientations. The grid is always centered, so
+  // the margins are even and as large as the sheet allows (never under `margin`).
   function layout(stock, cfg) {
     const c = Object.assign({ margin: 0.25 * IN, gap: 0.125 * IN }, cfg);
     const fit = (cw, ch) => {
@@ -282,24 +285,37 @@
       const rows = Math.floor((stock.h - 2 * c.margin + c.gap) / (ch + c.gap));
       return { cols: Math.max(0, cols), rows: Math.max(0, rows), cw, ch };
     };
-    const a = fit(CARD_W, CARD_H), b = fit(CARD_H, CARD_W);
-    const best = (b.cols * b.rows > a.cols * a.rows) ? Object.assign(b, { rotated: true }) : Object.assign(a, { rotated: false });
+    let best;
+    if (stock.grid) {
+      const g = stock.grid;
+      best = { cols: g.cols, rows: g.rows, cw: g.rotated ? CARD_H : CARD_W, ch: g.rotated ? CARD_W : CARD_H, rotated: !!g.rotated };
+    } else {
+      const a = fit(CARD_W, CARD_H), b = fit(CARD_H, CARD_W);
+      best = (b.cols * b.rows > a.cols * a.rows) ? Object.assign(b, { rotated: true }) : Object.assign(a, { rotated: false });
+    }
     best.perSheet = best.cols * best.rows;
     best.margin = c.margin; best.gap = c.gap;
+    best.blockW = best.cols ? best.cols * best.cw + (best.cols - 1) * c.gap : 0;
+    best.blockH = best.rows ? best.rows * best.ch + (best.rows - 1) * c.gap : 0;
+    if (best.blockW > stock.w - 2 * c.margin + 0.01 || best.blockH > stock.h - 2 * c.margin + 0.01) {
+      throw new Error(`A ${best.cols} × ${best.rows} grid doesn't fit a ${stock.name} sheet with ${r3(c.margin)} mm margins.`);
+    }
+    best.ox = (stock.w - best.blockW) / 2;
+    best.oy = (stock.h - best.blockH) / 2;
     return best;
   }
 
-  // Positions (top-left of each card's bounding box) for `count` cards, filled row by row.
+  // Positions (top-left of each card's bounding box) for `count` cards, filled row by row from the top.
   function positions(lay, count) {
     const out = [];
     for (let i = 0; i < count; i++) {
       const col = i % lay.cols, row = Math.floor(i / lay.cols);
-      out.push({ x: lay.margin + col * (lay.cw + lay.gap), y: lay.margin + row * (lay.ch + lay.gap) });
+      out.push({ x: lay.ox + col * (lay.cw + lay.gap), y: lay.oy + row * (lay.ch + lay.gap) });
     }
     return out;
   }
 
-  function sheetSVG(card, lay, stock, count, note) {
+  function sheetSVG(card, lay, stock, count, note, edge) {
     const eng = engraveMarkup(card, ENGRAVE);
     const cards = positions(lay, count).map(p => {
       // Rotated cards: turn 90° clockwise, then shift into place.
@@ -308,9 +324,14 @@
     });
     const engrave = cards.map(c => `<g transform="${c.t}">${eng}</g>`).join("");
     const cut = cards.map(c => `<path transform="${c.t}" d="${card.cut}" fill="none" stroke="${CUT}" stroke-width="0.1"/>`).join("");
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${note}\n     Black = engrave (fill/scan). Red hairline = cut (line). Run engrave BEFORE cut.\n     All text is already converted to outlines. -->\n` +
+    // Blue = the sheet's own edge. A positioning guide only: its layer's Output is switched off in
+    // LightBurn. It lets "Move to Upper Left" put the sheet (not the cards) in the corner.
+    const guide = edge ? `<g id="sheet-edge-guide-OUTPUT-OFF"><rect x="0" y="0" width="${r3(stock.w)}" height="${r3(stock.h)}" fill="none" stroke="${EDGE}" stroke-width="0.1"/></g>` : "";
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${note}\n     Black = engrave (fill/scan). Red hairline = cut (line). Run engrave BEFORE cut.\n` +
+      (edge ? `     Blue = sheet edge, a positioning guide only: turn that layer's Output OFF.\n` : "") +
+      `     All text is already converted to outlines. -->\n` +
       `<svg xmlns="http://www.w3.org/2000/svg" width="${r3(stock.w)}mm" height="${r3(stock.h)}mm" viewBox="0 0 ${r3(stock.w)} ${r3(stock.h)}">` +
-      `<g id="engrave">${engrave}</g><g id="cut">${cut}</g></svg>`;
+      `${guide}<g id="engrave">${engrave}</g><g id="cut">${cut}</g></svg>`;
   }
 
   /**
@@ -330,26 +351,31 @@
     const full = Math.floor(total / lay.perSheet), rest = total % lay.perSheet;
     const sheets = full + (rest ? 1 : 0);
     const base = `${o.orderId}_${o.colorName.replace(/[^A-Za-z0-9]+/g, "-")}`.replace(/-+$/, "");
+    // A partial sheet fills rows from the top. The rest of that sheet is kept: spun 180°,
+    // its clean rows come to the top for a later order, with one clean row left as a buffer.
+    const restRows = rest ? Math.ceil(rest / lay.cols) : 0;
+    const spareCards = rest ? Math.max(0, lay.rows - restRows - 1) * lay.cols : 0;
     const files = [];
     if (full) files.push({
       filename: `${base}_sheet-A_full-${lay.perSheet}-cards_RUN-${full}x.svg`, runs: full, cards: lay.perSheet,
-      content: sheetSVG(card, lay, o.stock, lay.perSheet, `${o.orderId} · ${o.colorName} · ${o.stock.name} sheet A: ${lay.perSheet} cards. Run this file ${full} time(s).`)
+      content: sheetSVG(card, lay, o.stock, lay.perSheet, `${o.orderId} · ${o.colorName} · ${o.stock.name} sheet A: ${lay.perSheet} cards. Run this file ${full} time(s), a fresh sheet each time.`, true)
     });
     if (rest) files.push({
-      filename: `${base}_sheet-${full ? "B" : "A"}_${rest}-cards_RUN-1x.svg`, runs: 1, cards: rest,
-      content: sheetSVG(card, lay, o.stock, rest, `${o.orderId} · ${o.colorName} · ${o.stock.name} sheet ${full ? "B" : "A"}: ${rest} cards. Run this file once.`)
+      filename: `${base}_sheet-${full ? "B" : "A"}_${rest}-cards_top-${restRows}-row${restRows === 1 ? "" : "s"}_RUN-1x.svg`, runs: 1, cards: rest, rows: restRows,
+      content: sheetSVG(card, lay, o.stock, rest, `${o.orderId} · ${o.colorName} · ${o.stock.name} sheet ${full ? "B" : "A"}: ${rest} cards in the top ${restRows} row(s). Run this file once.`, true)
     });
     files.push({
       filename: `${base}_single-card.svg`, runs: 0, cards: 1,
-      content: sheetSVG(card, { cols: 1, rows: 1, cw: CARD_W, ch: CARD_H, margin: 0, gap: 0, rotated: false },
-        { w: CARD_W, h: CARD_H }, 1, `${o.orderId} · single card for test cuts / reference.`)
+      content: sheetSVG(card, { cols: 1, rows: 1, cw: CARD_W, ch: CARD_H, margin: 0, gap: 0, ox: 0, oy: 0, rotated: false },
+        { w: CARD_W, h: CARD_H }, 1, `${o.orderId} · single card for test cuts / reference.`, false)
     });
     const plan = {
       qty: o.qty, extraCards: o.extraCards, totalCards: total, perSheet: lay.perSheet,
       layout: `${lay.cols} × ${lay.rows}${lay.rotated ? " (cards rotated)" : ""}`,
-      fullSheets: full, partialCards: rest, sheets, stock: o.stock.name,
+      marginsMM: { sides: r3(lay.ox), topBottom: r3(lay.oy) },
+      fullSheets: full, partialCards: rest, partialRows: restRows, spareCards, sheets, stock: o.stock.name,
       summary: `${total} cards on ${sheets} × ${o.stock.name} ${o.colorName} sheet${sheets === 1 ? "" : "s"}: ` +
-        [full ? `run sheet A ${full}×` : "", rest ? `sheet ${full ? "B" : "A"} once (${rest} cards)` : ""].filter(Boolean).join(", then ")
+        [full ? `run sheet A ${full}×` : "", rest ? `sheet ${full ? "B" : "A"} once (${rest} cards, top ${restRows} row${restRows === 1 ? "" : "s"})` : ""].filter(Boolean).join(", then ")
     };
     return { plan, files };
   }
