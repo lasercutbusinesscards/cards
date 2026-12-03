@@ -405,30 +405,37 @@ const CONFIG = {
   bed:   {w: 508, h: 305},
   // Material: two-layer engraving acrylic. The laser removes the surface layer to show the core.
   // Nothing is painted, so each color pair below is one specific sheet the lab buys.
-  // Supplier: Johnson Plastics Plus (jpplus.com), Rowmark LaserMax 1/16" 2-ply, 12 × 24 in "Quarter" sheet.
-  // A 12 × 24 sheet doesn't fit the Bolt, so split it into two 12 × 12 halves (score and snap).
-  // Each half is one laser sheet (15 cards). Price Dec 2026: $22.08 a sheet, $19.87 each for 40+.
-  material: {brand: "Rowmark LaserMax 1/16\" 2-ply", buy: "12 × 24 in sheet", halvesPerBuy: 2,
-             link: sku => "https://www.jpplus.com/rowmark-lasermax-engraving-plastic?sku=" + sku},
-  stock: {name: "12 × 12 in", w: 304.8, h: 304.8},
+  // Stock: Trotec TroLase 1/16" 2-ply, 12 × 20 in. A whole sheet fits the Bolt, so nothing gets cut
+  // down first. 25 cards a sheet (5 × 5, centered: 1 in side margins, 3/4 in top and bottom).
+  // Bought on Amazon in 4-packs (8- and 10-packs also exist). Price Dec 2026: $58.07 a 4-pack
+  // ($14.52 a sheet); Gloss Black/White is $68.52.
+  // Backup supplier: Rowmark LaserMax 12 × 24 from jpplus.com. Score and snap 4 in off one end to make 12 × 20.
+  material: {brand: "TroLase 1/16\" 2-ply (Trotec)", pack: 4,
+             // Until a color's `buy` link is filled in, the READ-ME links an Amazon search for that sheet.
+             search: m => "https://www.amazon.com/s?k=" + encodeURIComponent(`TroLase 2-ply 1/16 12 x 20 ${m}`),
+             backup: sku => "https://www.jpplus.com/rowmark-lasermax-engraving-plastic?sku=" + sku},
+  stock: {name: "12 × 20 in", w: 508, h: 304.8, grid: {cols: 5, rows: 5}},
   extraCards: 0,                          // spare cards added to every run
-  // name: what customers see. material + sku: the exact sheet to buy. cap / core: sampled from the
-  // supplier's swatches (surface / engraved color). Every color here must be kept in stock.
+  // name: what customers see. material: the exact TroLase color to buy. buy: paste that color's
+  // Amazon product link here (the amazon.com/dp/... address). backup: the Rowmark sheet that matches.
+  // cap / core: preview colors for the surface and the engraved layer. Every color here must be kept in stock.
   colors: [
-    {id:"navy-gold",      name:"Navy / Gold",           material:"Celestial Blue/Gold",  sku:"LM922577-QTR", cap:"#263149", core:"#D8B46C"},
-    {id:"black-white",    name:"Black / White",         material:"Matte Black/White",    sku:"LM922402-QTR", cap:"#181818", core:"#FAFAF8"},
-    {id:"black-gold",     name:"Black / Gold",          material:"Matte Black/Gold",     sku:"LM922417-QTR", cap:"#181818", core:"#D8B46C"},
-    {id:"orange-black",   name:"Orange / Black",        material:"Vibrant Orange/Black", sku:"LM922624-QTR", cap:"#E45418", core:"#241818"},
-    {id:"sapphire-white", name:"Sapphire Blue / White", material:"Sapphire Blue/White",  sku:"LM922502-QTR", cap:"#00549C", core:"#FAFAF8"},
-    {id:"white-black",    name:"White / Black",         material:"White/Black",          sku:"LM922204-QTR", cap:"#FAFAF8", core:"#241818"}
+    {id:"navy-gold",    name:"Navy / Gold",   material:"Navy Blue/Gold",    buy:"", backup:{name:"Celestial Blue/Gold",  sku:"LM922577-QTR"}, cap:"#263149", core:"#D8B46C"},
+    {id:"black-white",  name:"Black / White", material:"Gloss Black/White", buy:"", backup:{name:"Matte Black/White",    sku:"LM922402-QTR"}, cap:"#181818", core:"#FAFAF8"},
+    {id:"black-gold",   name:"Black / Gold",  material:"Black/Gold",        buy:"", backup:{name:"Matte Black/Gold",     sku:"LM922417-QTR"}, cap:"#181818", core:"#D8B46C"},
+    {id:"orange-black", name:"Orange / Black",material:"Orange/Black",      buy:"", backup:{name:"Vibrant Orange/Black", sku:"LM922624-QTR"}, cap:"#E45418", core:"#241818"},
+    {id:"blue-white",   name:"Blue / White",  material:"Blue/White",        buy:"", backup:{name:"Sapphire Blue/White",  sku:"LM922502-QTR"}, cap:"#00549C", core:"#FAFAF8"},
+    {id:"white-black",  name:"White / Black", material:"White/Black",       buy:"", backup:{name:"White/Black",          sku:"LM922204-QTR"}, cap:"#FAFAF8", core:"#241818"}
   ]
-  /* More LaserMax 1/16" 2-ply pairs (12 × 24 SKUs). Sample the swatch on jpplus.com for cap/core first:
-    Crimson/White LM922602-QTR · Patriot Blue/White LM922552-QTR · Kelley Green/White LM922932-QTR
-    Tangerine/White LM922612-QTR · Gloss Black/Gold LM922427-QTR · Matte Black/Silver LM922413-QTR
-    Smoke Grey/White LM922312-QTR · Port Wine/Gold LM922677-QTR · Verde Green/Gold LM922937-QTR
+  /* More TroLase 1/16" 2-ply 12 × 20 colors on Amazon: Almond/Black · Black/Red · Black/Silver ·
+    Bright Green/White · Navy Blue/White · Purple/White · Red/White · White/Blue · Yellow/Black ·
+    Gloss White/Black. Check the real sheet's colors for cap/core before adding one.
   */
 };
-CONFIG.colors.forEach(c => { c.reorder = CONFIG.material.link(c.sku); });
+CONFIG.colors.forEach(c => {
+  c.reorder = /^https:\/\/(www\.)?amazon\.com\//.test(c.buy) ? c.buy : CONFIG.material.search(c.material);
+  c.backupLink = CONFIG.material.backup(c.backup.sku);
+});
 /* ===================================================================== */
 
 (function(){
@@ -581,7 +588,8 @@ function payInstructions(id, total, method){
 
 // Staff-only cutting sheet. Lives inside the zip, so customers never see it.
 function readme(id, col, plan, files, total, method, help){
-  const buys = Math.ceil(plan.sheets / CONFIG.material.halvesPerBuy);
+  const searchOnly = !/^https:\/\/(www\.)?amazon\.com\//.test(col.buy);
+  const partial = files.find(f => f.rows);
   return [
     `EDGELAB CARD ORDER ${id}  (staff only)`,
     `============================================================`,
@@ -593,19 +601,28 @@ function readme(id, col, plan, files, total, method, help){
     `DELIVERY: ${shipping() ? "Ship (USPS Ground Advantage)" : "Pickup at " + CONFIG.pickupWhere}`,
     ``,
     `STOCK (two-layer acrylic, nothing to paint)`,
-    `  Sheet:  ${CONFIG.material.brand}, ${col.material}, item ${col.sku}`,
-    `  Uses:   ${plan.sheets} x ${CONFIG.stock.name} half-sheet${plan.sheets === 1 ? "" : "s"}` +
-      ` = ${buys} x ${CONFIG.material.buy}${buys === 1 ? "" : "s"} (score and snap each one in half)`,
-    `  Buy more of this exact color: ${col.reorder}`,
+    `  Sheet:  ${CONFIG.material.brand}, ${col.material}, ${CONFIG.stock.name}`,
+    `  Uses:   ${plan.sheets} whole sheet${plan.sheets === 1 ? "" : "s"}. Nothing to cut down: each one goes straight on the laser.`,
+    `  Buy more of this exact color (${CONFIG.material.pack}-pack): ${col.reorder}`,
+    searchOnly ? `          (That's an Amazon search. Pick: TroLase 2-ply, 12" x 20", 1/16", ${col.material}.)` : null,
+    `  If Amazon is out: Rowmark LaserMax ${col.backup.name}, 12 x 24, item ${col.backup.sku}`,
+    `          ${col.backupLink}`,
+    `          Score and snap 4 in off one end to make 12 x 20.`,
     ``,
     `CUTTING PLAN: ${plan.summary}`,
-    ...files.filter(f => f.runs).map(f => `  - ${f.filename}\r\n      run ${f.runs} time(s), ${f.cards} cards per run`),
+    ...files.filter(f => f.runs).map(f => `  - ${f.filename}\r\n      run ${f.runs} time(s), ${f.cards} cards per run` +
+      (f.rows ? `, top ${f.rows} row${f.rows === 1 ? "" : "s"} only` : "")),
     `  - ${files.find(f => !f.runs).filename}\r\n      one card, for a test cut or a single reprint`,
+    partial && plan.spareCards ? `  LEFTOVER: the partial sheet keeps ${plan.spareCards} usable spots. Write the color on its film and keep it flat.` +
+      `\r\n      To reuse it, spin it 180 degrees (colored side still up) so the clean rows are at the top, then Frame first.` : null,
     ``,
     `LIGHTBURN`,
-    `  Black = Fill (engrave). Red = Line (cut). Run engrave BEFORE cut.`,
+    `  Black = Fill (engrave). Red = Line (cut), runs LAST.`,
+    `  Blue = the sheet's edge, a guide only: turn that layer's Output OFF.`,
     `  All text is already converted to outlines. Bed: Thunder Bolt 508 x 305 mm.`,
-    `  Sheet goes in the top-left corner, colored side up, film on.`,
+    `  Whole ${CONFIG.stock.name} sheet, colored side up, film on, pushed into the top-left corner.`,
+    `  Start From: Absolute Coords. Select all > Arrange > Move to Upper Left (the blue edge keeps`,
+    `  the cards ${Math.round(plan.marginsMM.sides / 25.4 * 100) / 100} in from the sides and ${Math.round(plan.marginsMM.topBottom / 25.4 * 100) / 100} in from the top and bottom), then Frame.`,
     ``,
     `If the files ever need rebuilding, ${id}_order.json has the full card design.`
   ].filter(l => l !== null).join("\r\n");
