@@ -43,8 +43,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,"He
 .brand{position:relative;display:block;width:clamp(180px,34vw,240px);aspect-ratio:2.7427;margin:0 0 22px}
 .brand span{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .brand-icon{left:0;top:0;width:26.71%;height:100%;background:#D9AE57;-webkit-mask-image:var(--logo-icon);mask-image:var(--logo-icon)}
-.brand-word{left:28.97%;top:10.27%;width:71.03%;height:52.22%;background:#FFFFFF;-webkit-mask-image:var(--logo-word);mask-image:var(--logo-word)}
-.brand:hover .brand-icon{background:#E6BF6C}
+.brand-word{left:28.97%;top:10.27%;width:71.03%;height:52.22%;background:#D9AE57;-webkit-mask-image:var(--logo-word);mask-image:var(--logo-word)}
+.brand:hover span{background:#E6BF6C}
 .foot-icon{display:inline-block;width:14px;height:19px;vertical-align:-4px;margin-right:6px;background:var(--accent);-webkit-mask:var(--logo-icon) center/contain no-repeat;mask:var(--logo-icon) center/contain no-repeat}
 .top h1{font:700 clamp(2rem,6vw,3.1rem)/1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 12px;letter-spacing:-.015em;max-width:15ch}
 .top .lede{margin:0;color:#C9D1E1;max-width:46ch;font-size:1.06rem}
@@ -59,6 +59,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,"He
 .fan svg:nth-child(3){transform:rotate(-1.5deg) translate(0,10%)}
 @media (prefers-reduced-motion:no-preference){.fan:hover svg:nth-child(1){transform:rotate(-15deg) translate(-22%,-6%)}.fan:hover svg:nth-child(2){transform:rotate(10deg) translate(21%,-15%)}}
 .setup{background:#FFF4D6;color:#5A4300;border-bottom:1px solid #E7C76A;padding:10px 16px;font-size:.9rem;text-align:center}
+.notice{background:#D9AE57;color:#1A1405;padding:10px 16px;font-weight:600;text-align:center}
 
 /* ---------- why ---------- */
 .why{max-width:1040px;margin:0 auto;padding:26px 16px 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
@@ -189,6 +190,7 @@ footer .credit{font-size:.78rem;opacity:.85}
 </head>
 <body>
 <div class="setup" id="setup" hidden></div>
+<div class="notice" id="notice" hidden role="status"></div>
 <header class="top">
   <div class="top-in">
     <div>
@@ -221,7 +223,7 @@ footer .credit{font-size:.78rem;opacity:.85}
 <div class="wrap">
   <div class="done" id="done" hidden role="status">
     <h2>Order received</h2>
-    <p>Your order number is <b id="doneId"></b>. A copy is on its way to your email.</p>
+    <p>Your order number is <b id="doneId"></b>. A copy is on its way to your email. If you don't see it, check your spam folder.</p>
     <div class="paybox" id="donePay"></div>
     <p>We start cutting as soon as payment is received. <span id="doneLead"></span></p>
     <button type="button" class="linkbtn" id="again">Start another order</button>
@@ -411,6 +413,13 @@ const CONFIG = {
   zelle: { to: "[ZELLE EMAIL OR PHONE]", name: "[NAME ZELLE SHOWS]" },
   leadTime: "Ready 5–7 business days after payment is received.",
   unpaidDays: 7,                          // unpaid orders are cancelled after this many days
+  // Pausing orders (lab closed, laser down, semester break): set ordersOpen to false. The page stays
+  // up and people can still try the designer, but the order button is switched off.
+  ordersOpen: true,
+  // Optional gold banner at the top of the page. Leave "" for none. Examples:
+  //   "Order by Jan 20 to have your cards for the Spring Career Fair."
+  //   "The EdgeLab is closed for winter break. Orders reopen Jan 11."
+  notice: "",
   // Quantity tiers: total price for the cards (shipping extra). EdgeLab-approved lineup, Dec 2026.
   // Every tier is whole sheets: one 12 × 20 sheet = 25 cards, so 25 / 50 / 100 = 1 / 2 / 4 sheets
   // (and 100 = exactly one Amazon 4-pack). Keep any new tier a multiple of 25.
@@ -427,6 +436,7 @@ const CONFIG = {
   shipping: {25: 14, 50: 14, 100: 18},    // flat USPS Ground Advantage by quantity
   designHelp: 20,                         // set to 0 to hide the option
   maxUploadMB: 5,
+  maxAttachMB: 9,                         // FormSubmit refuses attachments over 10 MB in total
   // Laser: EdgeLab Thunder Bolt, working area 508 × 305 mm (20.00 × 12.01 in)
   bed:   {w: 508, h: 305},
   // Material: two-layer engraving acrylic. The laser removes the surface layer to show the core.
@@ -514,6 +524,10 @@ if (!CONFIG.designHelp) $("helpWrap").hidden = true; else $("helpPrice").textCon
 const unfilled = JSON.stringify(CONFIG).match(/\[[A-Z][^\]]*\]/g);
 const staffView = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || new URLSearchParams(location.search).has("staff");
 if (unfilled && staffView) { $("setup").hidden = false; $("setup").textContent = "Staff note: fill in " + [...new Set(unfilled)].join(", ") + " in CONFIG before sharing this page."; }
+// Orders can be paused in CONFIG, with or without a banner.
+const CLOSED_MSG = CONFIG.notice || "Orders are closed right now. Please check back soon.";
+if (CONFIG.notice || !CONFIG.ordersOpen) { $("notice").hidden = false; $("notice").textContent = CONFIG.ordersOpen ? CONFIG.notice : CLOSED_MSG; }
+const openForOrders = () => { $("submitBtn").disabled = !CONFIG.ordersOpen; if (!CONFIG.ordersOpen) $("submitBtn").textContent = "Orders are closed right now"; };
 
 /* ---------- choices ---------- */
 $("swatches").innerHTML = CONFIG.colors.map((c,i) => {
@@ -669,16 +683,24 @@ function payInstructions(id, total, method){
 }
 
 // Staff-only cutting sheet. Lives inside the zip, so customers never see it.
-function readme(id, col, plan, files, total, method, help){
+function readme(id, col, plan, files, total, method, help, logoLeftOut){
   const sharedListing = !/^https:\/\/(www\.)?amazon\.com\//.test(col.buy);
   const partial = files.find(f => f.rows);
   const cancelBy = new Date(Date.now() + CONFIG.unpaidDays * 864e5).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"});
+  const notes = $("form").querySelector("textarea[name=Notes]").value.trim().replace(/\s*\n\s*/g, " / ");
+  const shipTo = shipping() ? [val("a1"), $("form").querySelector("input[name='Ship - address 2']").value.trim(),
+    `${val("aCity")}, ${val("aState").toUpperCase()} ${val("aZip")}`].filter(Boolean).join(", ") : "";
   return [
     `EDGELAB CARD ORDER ${id}  (staff only)`,
     `============================================================`,
     `PAYMENT: UNPAID. Do not cut until ${money(total)} is received by ${method}.`,
-    method === "Zelle" ? `         Match the Zelle memo to ${id}.` : `         Collect cash at the lab and note it on the order.`,
-    help ? `DESIGN HELP ORDERED: clean up the logo/layout, email the customer a new preview, and wait for their OK before cutting.` : null,
+    method === "Zelle" ? `         Match the Zelle payment to ${id} (memo), or to the name and amount if the memo is blank.`
+                       : `         Collect ${money(total)} cash at the lab, then send the "Paid" reply below as the receipt.`,
+    help ? `DESIGN HELP ORDERED: fix the logo or layout, email the customer a screenshot of the new preview, and wait for` +
+      `\r\n         their OK. To make the new laser files, redo the design on the order site and place it as a new order` +
+      `\r\n         with ${id} in the notes. Cut from the new files.` : null,
+    logoLeftOut ? `LOGO FILE: the customer's original logo was too big to attach. If you need it, ask them to email it.` : null,
+    notes ? `NOTES FROM CUSTOMER: ${notes}` : null,
     ``,
     `STAFF ACTIONS (on this order's email in Gmail)`,
     `  APPROVE: when ${money(total)} arrives, add the label "Paid", then cut.`,
@@ -688,13 +710,24 @@ function readme(id, col, plan, files, total, method, help){
     `           "Order ${id} has been cancelled because ___. You're welcome to place a new order anytime."`,
     `           Never use Gmail's "Report spam" or "Block" on order emails: every order comes from`,
     `           FormSubmit's address, so that would hide real orders too.`,
+    `  CHANGES: a customer who wants a change before cutting places a new order. Cancel this one and`,
+    `           move the "Paid" label (and the payment) to the new one.`,
+    ``,
+    `REPLIES (reply to this order's email: it goes straight to the customer)`,
+    `  Paid:    "We received ${money(total)} for order ${id}. Your cards will be ready by ___."`,
+    shipping()
+      ? `  Shipped: "Order ${id} shipped today by USPS Ground Advantage. Tracking: ___"`
+      : `  Ready:   "Order ${id} is ready for pickup at ${CONFIG.pickupWhere}, ${HOURS}."`,
     ``,
     `CUSTOMER: ${val("cName")} <${val("cEmail")}>${val("cPhone") ? "  " + val("cPhone") : ""}`,
-    `DELIVERY: ${shipping() ? "Ship (USPS Ground Advantage)" : "Pickup at " + CONFIG.pickupWhere}`,
+    `DELIVERY: ${shipping() ? "Ship (USPS Ground Advantage) to: " + shipTo : "Pickup at " + CONFIG.pickupWhere}`,
     ``,
     `STOCK (two-layer acrylic, nothing to paint)`,
     `  Sheet:  ${CONFIG.material.brand}, ${col.material}, ${CONFIG.stock.name}`,
-    `  Uses:   ${plan.sheets} whole sheet${plan.sheets === 1 ? "" : "s"}. Nothing to cut down: each one goes straight on the laser.`,
+    partial && !plan.fullSheets
+      ? `  Uses:   the top ${partial.rows} rows of one sheet. If there's a leftover sheet of this color in the bin, use it first.`
+      : `  Uses:   ${plan.sheets} whole sheet${plan.sheets === 1 ? "" : "s"}. Nothing to cut down: each one goes straight on the laser.`,
+    `          Check this color's bin the day the order is paid. If it's short, buy more that day.`,
     `  Buy more of this exact color (${CONFIG.material.pack}-pack): ${col.reorder}`,
     sharedListing ? `          On that page pick: Color ${col.material}, Size 12" x 20", Thickness 1/16", 4 pieces.` : null,
     ...(col.backup ? [
@@ -707,29 +740,40 @@ function readme(id, col, plan, files, total, method, help){
     ...files.filter(f => f.runs).map(f => `  - ${f.filename}\r\n      run ${f.runs} time(s), ${f.cards} cards per run` +
       (f.rows ? `, top ${f.rows} row${f.rows === 1 ? "" : "s"} only` : "")),
     `  - ${files.find(f => !f.runs).filename}\r\n      one card, for a test cut or a single reprint`,
-    partial && plan.spareCards ? `  LEFTOVER: the partial sheet keeps ${plan.spareCards} usable spots. Write the color on its film and keep it flat.` +
-      `\r\n      To reuse it, spin it 180 degrees (colored side still up) so the clean rows are at the top, then Frame first.` : null,
+    partial && plan.spareCards ? `  LEFTOVER: the partial sheet keeps ${plan.spareCards} usable spots. Label it with tape on the back and keep it flat` +
+      `\r\n      between sheets of paper. To reuse it, spin it 180 degrees (colored side still up) so the clean rows` +
+      `\r\n      are at the top, then Frame first.` : null,
     ``,
     `LIGHTBURN`,
     `  Black = Fill (engrave). Red = Line (cut), runs LAST.`,
     `  Blue = the sheet's edge, a guide only: turn that layer's Output OFF.`,
     `  All text is already converted to outlines. Bed: Thunder Bolt 508 x 305 mm.`,
-    `  Whole ${CONFIG.stock.name} sheet, colored side up, film on, pushed into the top-left corner.`,
+    `  Peel the clear film off the colored side first (film left on can't be picked out of small text`,
+    `  and QR squares afterward). Whole ${CONFIG.stock.name} sheet, colored side up, pushed into the top-left corner.`,
     `  Start From: Absolute Coords. Select all > Arrange > Move to Upper Left (the blue edge keeps`,
     plan.marginsMM
       ? `  the cards ${Math.round(plan.marginsMM.sides / 25.4 * 100) / 100} in from the sides and ${Math.round(plan.marginsMM.topBottom / 25.4 * 100) / 100} in from the top and bottom), then Frame.`
       : `  the cards' margins), then Frame.`,
     ``,
-    `If the files ever need rebuilding, ${id}_order.json has the full card design.`
+    `FINISH`,
+    `  Wipe the cards with a damp microfiber cloth. No alcohol: it can crack laser-cut acrylic.`,
+    `  Scan the QR code on two cards from every sheet (one from a corner, one from the middle) and look over the rest.`,
+    `  A bad card: cut a replacement from the single-card file on an offcut.`,
+    `  Bag the cards, write ${id} on the bag, then label the email "Cut" and send the ${shipping() ? "Shipped" : "Ready"} reply.`,
+    ``,
+    `${id}_order.json is a record of the full card design.`
   ].filter(l => l !== null).join("\r\n");
 }
 
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
+  if (!CONFIG.ordersOpen) { setStatus(CLOSED_MSG, true); return; }
   if (!ready) { setStatus("The preview is still loading. Try again in a moment.", true); return; }
   if (!validate()) return;
   const col = color(), {t, help, ship, total} = totals(), method = payMethod();
-  const id = "BC-" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+  // Order number: BC-YYMMDD (the lab's local date) plus four random characters.
+  const now = new Date(), p2 = n => String(n).padStart(2, "0");
+  const id = "BC-" + p2(now.getFullYear() % 100) + p2(now.getMonth() + 1) + p2(now.getDate()) + "-" + Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4, "X");
   $("submitBtn").disabled = true; setStatus("Preparing your laser files…");
 
   let out;
@@ -760,17 +804,27 @@ $("form").addEventListener("submit", async e => {
     `A copy of your order is below. - ${CONFIG.shopName}`;
 
   // Bundle the laser files, a cutting sheet, and the order data into one zip for the lab.
+  // An order without its laser files is no use to the lab, so if the zip can't be made or is too
+  // big to email, nothing is sent and the customer is told why.
+  const stop = msg => { $("submitBtn").disabled = false; setStatus(msg, true); };
   try {
-    const zip = new JSZip(), slug = (val("name") || "card").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "card";
-    out.files.forEach(f => zip.file(f.filename, f.content));
-    zip.file(`${id}_READ-ME-FIRST.txt`, readme(id, col, out.plan, out.files, total, method, help));
-    zip.file(`${id}_order.json`, JSON.stringify({ id, color: col, qty: t.qty, total, payMethod: method, plan: out.plan, spec: spec(false) }, null, 1));
-    if (logoFile) zip.file(`${id}_original-logo_${logoFile.name.replace(/[^\w.-]+/g, "_")}`, logoFile);
-    const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
+    const slug = (val("name") || "card").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "card";
+    const build = withLogo => {
+      const zip = new JSZip();
+      out.files.forEach(f => zip.file(f.filename, f.content));
+      zip.file(`${id}_READ-ME-FIRST.txt`, readme(id, col, out.plan, out.files, total, method, help, !!logoFile && !withLogo));
+      zip.file(`${id}_order.json`, JSON.stringify({ id, color: col, qty: t.qty, total, payMethod: method, plan: out.plan, spec: spec(false) }, null, 1));
+      if (logoFile && withLogo) zip.file(`${id}_original-logo_${logoFile.name.replace(/[^\w.-]+/g, "_")}`, logoFile);
+      return zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
+    };
+    const limit = CONFIG.maxAttachMB * 1048576;
+    let blob = await build(true);
+    if (blob.size > limit && logoFile) blob = await build(false);   // drop the original image, keep the laser files
+    if (blob.size > limit) { stop("Your logo has too much fine detail to engrave cleanly, and its files are too big to send. Lower the detail slider, upload a simpler logo, or remove it. Nothing was sent."); return; }
     const dt = new DataTransfer();
     dt.items.add(new File([blob], `${id}-${slug}-laser-files.zip`, { type: "application/zip" }));
     $("fProd").files = dt.files;
-  } catch (err) { /* very old browsers: the order still sends; the lab can rebuild files from the email details */ }
+  } catch (err) { stop("This browser couldn't prepare your order files, so nothing was sent. Please try again in an up-to-date Chrome, Safari, Edge or Firefox."); return; }
 
   // Keep the email tidy: leave out on-page controls and anything left blank.
   const form = $("form");
@@ -799,7 +853,7 @@ if (qs.get("ordered")) {
 // Coming back with the browser's Back button: undo the tidy-up so the form works again.
 window.addEventListener("pageshow", () => {
   $("form").querySelectorAll("[disabled]").forEach(el => { if (el.id !== "submitBtn") el.disabled = false; });
-  if (ready) $("submitBtn").disabled = false;
+  if (ready) openForOrders();
 });
 
 render();
@@ -818,7 +872,7 @@ function drawFan(){
 }
 
 P.loadFonts().then(() => {
-  ready = true; $("loading").hidden = true; $("submitBtn").disabled = false; render(); drawFan();
+  ready = true; $("loading").hidden = true; openForOrders(); render(); drawFan();
 }).catch(() => {
   $("loading").textContent = "The card preview couldn't load. Check your connection and refresh.";
   setStatus("The preview needs to load before you can order. Refresh the page to try again.", true);
