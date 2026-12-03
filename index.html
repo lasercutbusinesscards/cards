@@ -16,7 +16,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="production.js"></script>
+<script src="production.js?v=2026-12-03-trolase"></script><!-- bump ?v= whenever production.js changes, so browsers never mix an old engine with a new page -->
 <style>
 :root{
   --bg:#F1F2F5; --surface:#FFFFFF; --ink:#141A2B; --muted:#5B6272; --line:#D6D9E0;
@@ -622,7 +622,9 @@ function readme(id, col, plan, files, total, method, help){
     `  All text is already converted to outlines. Bed: Thunder Bolt 508 x 305 mm.`,
     `  Whole ${CONFIG.stock.name} sheet, colored side up, film on, pushed into the top-left corner.`,
     `  Start From: Absolute Coords. Select all > Arrange > Move to Upper Left (the blue edge keeps`,
-    `  the cards ${Math.round(plan.marginsMM.sides / 25.4 * 100) / 100} in from the sides and ${Math.round(plan.marginsMM.topBottom / 25.4 * 100) / 100} in from the top and bottom), then Frame.`,
+    plan.marginsMM
+      ? `  the cards ${Math.round(plan.marginsMM.sides / 25.4 * 100) / 100} in from the sides and ${Math.round(plan.marginsMM.topBottom / 25.4 * 100) / 100} in from the top and bottom), then Frame.`
+      : `  the cards' margins), then Frame.`,
     ``,
     `If the files ever need rebuilding, ${id}_order.json has the full card design.`
   ].filter(l => l !== null).join("\r\n");
