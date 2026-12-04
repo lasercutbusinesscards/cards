@@ -382,6 +382,7 @@
 
   global.CardProduction = {
     CARD_W, CARD_H, IN,
-    loadFonts, vectorizeLogo, buildCard, previewSVG, layout, productionFiles, qrContent
+    loadFonts, vectorizeLogo, buildCard, previewSVG, layout, productionFiles, qrContent,
+    textPath   // used by the sample logos on the hero cards and the flyer
   };
 })(window);
