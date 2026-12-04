@@ -16,7 +16,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="production.js?v=2026-12-03-trolase"></script><!-- bump ?v= whenever production.js changes, so browsers never mix an old engine with a new page -->
+<script src="production.js?v=2026-12-03-logos"></script><!-- bump ?v= whenever production.js changes, so browsers never mix an old engine with a new page -->
 <style>
 :root{
   --bg:#F1F2F5; --surface:#FFFFFF; --ink:#141A2B; --muted:#5B6272; --line:#D6D9E0;
@@ -861,15 +861,34 @@ window.addEventListener("pageshow", () => {
 
 render();
 // Hero: three sample cards drawn by the same engine that makes the laser files.
+// Each sample has a made-up company logo in the corner (a drawn mark plus the name in the card font),
+// so the hero shows what an engraved logo looks like. Kept the same as the flyer (docs/EdgeLab-Business-Cards-Flyer.html).
+const SAMPLE_LOGOS = {
+  bright:  {x0: 104, size: 46, lines: ["BRIGHT", "LINE LABS"], box: {x: 12, y: 8, w: 76, h: 86},
+            mark: "M50 8L88 30V72L50 94L12 72V30ZM28 45V57H72V45Z"},
+  torres:  {x0: 106, size: 46, lines: ["TORRES", "STUDIO"], box: {x: 10, y: 12, w: 80, h: 82},
+            mark: "M10 94V52A40 40 0 0 1 90 52V94H70V52A20 20 0 0 0 30 52V94Z"},
+  coastal: {x0: 112, size: 44, lines: ["COASTAL", "RESEARCH"], box: {x: 4, y: 18, w: 92, h: 76},
+            mark: "M24 44A26 26 0 0 1 76 44ZM4 58Q15.5 48 27 58Q38.5 68 50 58Q61.5 48 73 58Q84.5 68 96 58V69Q84.5 79 73 69Q61.5 59 50 69Q38.5 79 27 69Q15.5 59 4 69ZM4 78Q15.5 68 27 78Q38.5 88 50 78Q61.5 68 73 78Q84.5 88 96 78V89Q84.5 99 73 89Q61.5 79 50 89Q38.5 99 27 89Q15.5 79 4 89Z"}
+};
+function sampleLogo(L){
+  if (!P.textPath) return null;   // an older cached engine: the card falls back to initials
+  const t = (text, x, y, size) => P.textPath([{text, family: "sans700"}], x, y, size, 1e4);
+  const cap = .7, gap = 11, s1 = L.size;
+  const s2 = s1 * t(L.lines[0], 0, 0, s1).width / t(L.lines[1], 0, 0, s1).width;   // second line set to the first line's width
+  const h = (s1 + s2) * cap + gap, top = L.box.y + (L.box.h - h) / 2;
+  const a = t(L.lines[0], L.x0, top + s1 * cap, s1), b = t(L.lines[1], L.x0, top + h, s2);
+  return {d: L.mark + a.d + b.d, x: L.box.x, y: L.box.y, w: L.x0 + a.width - L.box.x, h: L.box.h};
+}
 function drawFan(){
   const pick = id => CONFIG.colors.find(c => c.id === id) || CONFIG.colors[0];
   const samples = [
-    [pick("black-white"),    {name:"Jordan Reyes", title:"Software Engineer", company:"Brightline Labs", phoneLabel:"cell", phone:"305.555.0119", email:"jordan@example.com", initials:"JR", qrMode:"Link", qrUrl:"https://example.com/jordan"}],
-    [pick("orange-black"),   {name:"Ana Torres", title:"Architect", company:"Torres Studio", phoneLabel:"office", phone:"786.555.0142", email:"ana@example.com", initials:"AT", qrMode:"Link", qrUrl:"https://example.com/ana"}],
-    [pick("navy-gold"),      {name:"Maria Lopez", title:"Marine Biologist", company:"Coastal Research Group", phoneLabel:"cell", phone:"305.555.0187", email:"maria@example.com", initials:"ML", qrMode:"My contact"}]
+    [pick("black-white"),  "bright",  {name:"Jordan Reyes", title:"Software Engineer", company:"Brightline Labs", phoneLabel:"cell", phone:"305.555.0119", email:"jordan@example.com", initials:"JR", qrMode:"Link", qrUrl:"https://example.com/jordan"}],
+    [pick("orange-black"), "torres",  {name:"Ana Torres", title:"Architect", company:"Torres Studio", phoneLabel:"office", phone:"786.555.0142", email:"ana@example.com", initials:"AT", qrMode:"Link", qrUrl:"https://example.com/ana"}],
+    [pick("navy-gold"),    "coastal", {name:"Maria Lopez", title:"Marine Biologist", company:"Coastal Research Group", phoneLabel:"cell", phone:"305.555.0187", email:"maria@example.com", initials:"ML", qrMode:"My contact"}]
   ];
-  $("fan").innerHTML = samples.map(([col, s]) => {
-    const card = P.buildCard(Object.assign({round:true, qrInvert: lum(col.cap) < lum(col.core)}, s));
+  $("fan").innerHTML = samples.map(([col, logo, s]) => {
+    const card = P.buildCard(Object.assign({round:true, qrInvert: lum(col.cap) < lum(col.core), logo: sampleLogo(SAMPLE_LOGOS[logo])}, s));
     return `<svg viewBox="0 0 88.9 50.8">${P.previewSVG(card, col, {showCut:false})}</svg>`;
   }).join("");
 }
