@@ -325,6 +325,7 @@ footer .credit{font-size:.78rem;opacity:.85}
         <div class="swatches" id="swatches" role="radiogroup" aria-label="Card color"></div>
         <p class="hint" id="colorRule" hidden style="margin:10px 0 0" aria-live="polite"></p>
         <label class="check" style="margin-top:12px"><input type="checkbox" id="round" name="Rounded corners" value="Yes" checked><span>Rounded corners</span></label>
+        <p class="warn" id="sharpNote" hidden aria-live="polite"><b>Heads up:</b> without rounded corners, your cards are cut with square corners, and those corners may be sharp.</p>
       </fieldset>
 
       <fieldset>
@@ -505,6 +506,8 @@ $("pickupLabel").textContent = `Pick up at ${CONFIG.pickupWhere}, free`;
 $("zelleNote").textContent = `Send the total to ${ZELLE_TO} with your order number in the memo.`;
 $("cashNote").textContent = `Bring the total to ${CONFIG.pickupWhere}, ${HOURS}.`;
 $("leadNote").textContent = CONFIG.leadTime + " Nothing is charged on this site.";
+// Square corners on hard acrylic can be sharp: say so as soon as the box is unticked.
+{ const sharp = () => { $("sharpNote").hidden = $("round").checked; }; $("round").addEventListener("change", sharp); sharp(); }
 $("foot").innerHTML = `<span class="foot-icon" aria-hidden="true"></span>Made at the ${esc(CONFIG.shopName)}. Every order helps fund the lab.` +
   (CONFIG.credit ? `<br><span class="credit">${esc(CONFIG.credit)}.</span>` : "");
 { const pack = CONFIG.tiers.find(t => t.onlyColor), open = CONFIG.tiers.find(t => !t.onlyColor && !t.pickupOnly);
